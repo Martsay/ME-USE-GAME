@@ -10,17 +10,17 @@ body {
 }
 button, input { font: inherit; }
 button {
-  min-height: 42px; padding: 10px 14px; border: 1px solid rgba(255,255,255,.12);
-  border-radius: 9px; color: #fff; font-weight: 700; cursor: pointer;
+  min-height: 42px; padding: 10px 14px; border: 1px solid #475569;
+  border-radius: 9px; background: #334155; color: #f8fafc; font-weight: 700; cursor: pointer;
   box-shadow: 0 5px 12px rgba(0,0,0,.2); touch-action: manipulation;
 }
 button:disabled { background: #4b5563 !important; color: #d1d5db; cursor: not-allowed; box-shadow: none; }
 button:hover:not(:disabled) { filter: brightness(1.12); }
 input { max-width: 100%; }
-body > div:first-of-type { width: 100%; max-width: 896px; margin: 0 auto 8px; text-align: center; }
-#title { margin: 8px 0; color: #22d3ee; font-size: clamp(1.8rem, 6vw, 3rem); font-weight: 800; }
-#subtitle { margin: 4px 0; color: #d1d5db; }
-body > div:nth-of-type(2) { display: flex; justify-content: center; gap: 8px; margin: 8px 0 12px; }
+#gameHeader { display: block; width: 100%; max-width: 896px; margin: 0 auto 8px; text-align: center; }
+#gameHeader #title { display: block; width: 100%; margin: 8px 0; color: #22d3ee; font-size: clamp(1.8rem, 6vw, 3rem); font-weight: 800; }
+#gameHeader #subtitle { display: block; width: 100%; margin: 4px 0; color: #d1d5db; }
+#languageControls { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 8px 0 12px; }
 .lang-btn { min-height: 36px; padding: 5px 12px; background: #1f2937; border-color: #4b5563; }
 .lang-btn.active { background: #0891b2; }
 #gameLayout { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; width: 100%; max-width: 1152px; }
@@ -78,12 +78,30 @@ body > div:nth-of-type(2) { display: flex; justify-content: center; gap: 8px; ma
 .modal-transition.opacity-100 { opacity: 1; }
 .modal-transition.scale-95 { transform: scale(.95); }
 .modal-transition.scale-100 { transform: scale(1); }
-.modal-transition > div { width: min(100%, 460px); max-height: calc(100dvh - 24px); overflow: auto; padding: 22px; border: 1px solid #0891b2; border-radius: 18px; background: #1f2937; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,.45); }
+.modal-transition > div { width: min(100%, 460px); max-height: calc(100dvh - 24px); overflow: auto; padding: clamp(18px,3vw,32px); border: 1px solid #0891b2; border-radius: 18px; background: #1f2937; color: #f8fafc; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,.45); }
+.modal-transition h2 { margin: 0 0 16px; font-size: 1.6rem; font-weight: 800; }
+.modal-transition p { margin: 0 0 12px; color: #e5e7eb; line-height: 1.5; }
+#winModal > div > div { display: flex; flex-direction: column; gap: 12px; margin-top: 20px; }
+#winModal > div > div button { width: 100%; min-height: 46px; }
+#winModal #saveGamePromptBtn { background: #eab308; border-color: #facc15; color: #111827; }
+#winModal #saveGamePromptBtn:hover, #winModal #saveGamePromptBtn:focus-visible { background: #ca8a04; }
+#winModal .playAgainBtn { background: #15803d; border-color: #4ade80; color: #f0fdf4; }
+#winModal .playAgainBtn:hover, #winModal .playAgainBtn:focus-visible { background: #166534; }
 #gameOverModal > div { border-color: #ef4444; }
+#gameOverModal .playAgainBtn { width: 100%; background: #b91c1c; border-color: #f87171; color: #fff1f2; }
+#gameOverModal .playAgainBtn:hover, #gameOverModal .playAgainBtn:focus-visible { background: #991b1b; }
 #saveNameModal > div { border-color: #eab308; }
+#saveNameModal > div > div:last-child { display: flex; gap: 12px; }
+#saveNameModal > div > div:last-child button { flex: 1; min-width: 0; }
+#confirmSaveBtn { background: #15803d; border-color: #4ade80; color: #f0fdf4; }
+#cancelSaveBtn, #cancelLoadBtn { background: #475569; border-color: #94a3b8; color: #f8fafc; }
+#confirmSaveBtn:hover, #cancelSaveBtn:hover, #cancelLoadBtn:hover { filter: brightness(1.15); }
 #loadGameModal > div { border-color: #3b82f6; }
+#existingSavesContainer > button { width: 100%; background: #1d4ed8; border-color: #60a5fa; color: white; }
 .save-item { min-width: 0; }
 .save-item .name { overflow-wrap: anywhere; }
+.save-item .delete-btn { background: #b91c1c; border-color: #f87171; color: white; }
+.save-item .delete-btn:hover, .save-item .delete-btn:focus-visible { background: #991b1b; }
 #audioActivationOverlay { position: fixed; inset: 0; z-index: 10000; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left)); background: rgba(0,0,0,.92); color: white; text-align: center; font-size: 1.25rem; }
 #audioActivationOverlay.hidden { display: none; }
 #audioActivationOverlay button { min-height: 48px; margin-top: 16px; background: #0891b2; }
@@ -156,9 +174,28 @@ body > div:nth-of-type(2) { display: flex; justify-content: center; gap: 8px; ma
 }
 @media (min-width: 1024px) {
   body { padding: 16px; }
-  #gameLayout { flex-direction: row; align-items: center; }
-  #mazePanel { width: min(50vw, 70vh, 576px); margin: 0 12px 0 0; }
-  #gameControls { width: 256px; }
+  #gameHeader { display: block; }
+  #languageControls { display: flex; }
+  #gameLayout {
+    display: flex; flex-direction: row; flex-wrap: nowrap; align-items: center;
+    justify-content: center; gap: 12px; width: min(100%,1152px);
+  }
+  #mazePanel { flex: 0 1 576px; width: min(52vw,70vh,576px); margin: 0; }
+  #gameControls {
+    display: flex; flex: 0 0 256px; flex-direction: column; align-items: stretch;
+    gap: 10px; width: 256px; padding-bottom: 0;
+  }
+  #gameStatus { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; width: 100%; }
+  #timer { grid-column: 1 / -1; }
+  #healthBar { width: 100%; min-height: 48px; }
+  #mobileDpad { display: none; }
+  #mobileActionStack { display: grid; grid-template-columns: 1fr; gap: 8px; width: 100%; }
+  #mobileActionStack > button { width: 100%; }
+  #gameActionButtons { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; width: 100%; }
+  #gameActionButtons > button, #startBtn { width: 100%; }
+  #mobileExtras, #mobileExtrasPanel { display: contents; }
+  .mobile-extra-actions { display: grid; grid-template-columns: 1fr; gap: 8px; width: 100%; }
+  .mobile-extra-actions > button { width: 100%; }
 }
 @media (min-width: 768px) and (max-width: 1023px) and (orientation: landscape) and (max-height: 600px) {
   body { justify-content: flex-start; }
