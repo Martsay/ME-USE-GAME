@@ -1,6 +1,7 @@
 /* Offline stylesheet for the static-hosted maze. No third-party CDN required. */
 * { box-sizing: border-box; }
-html { min-height: 100%; background: #111827; }
+html { min-height: 100%; background: #111827; --mobile-viewport-height: 100vh; }
+@supports (height: 100dvh) { html { --mobile-viewport-height: 100dvh; } }
 body {
   margin: 0; min-height: 100vh; min-height: 100dvh; padding: 8px;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -8,7 +9,7 @@ body {
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   -webkit-text-size-adjust: 100%;
 }
-button, input { font: inherit; }
+button, input { -webkit-appearance: none; font: inherit; }
 button {
   min-height: 42px; padding: 10px 14px; border: 1px solid #475569;
   border-radius: 9px; background: #334155; color: #f8fafc; font-weight: 700; cursor: pointer;
@@ -44,28 +45,28 @@ button:hover:not(:disabled) { filter: brightness(1.12); }
 }
 input { max-width: 100%; }
 #gameHeader { display: block; width: 100%; max-width: 896px; margin: 0 auto 8px; text-align: center; }
-#gameHeader #title { display: block; width: 100%; margin: 8px 0; color: #22d3ee; font-size: clamp(1.8rem, 6vw, 3rem); font-weight: 800; }
+#gameHeader #title { display: block; width: 100%; margin: 8px 0; color: #22d3ee; font-size: clamp(1.8rem,6vw,3rem); font-weight: 800; }
 #gameHeader #subtitle { display: block; width: 100%; margin: 4px 0; color: #d1d5db; }
 #languageControls { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 8px 0 12px; }
 .lang-btn { min-height: 36px; padding: 5px 12px; background: #1f2937; border-color: #4b5563; }
 .lang-btn.active { background: #0891b2; }
 #gameLayout { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; width: 100%; max-width: 1152px; }
 #mazePanel {
-  position: relative; width: min(100%, 38vh, 512px); width: min(100%, 38dvh, 512px);
+  position: relative; width: min(100%,38vh,512px); width: min(100%,38dvh,512px);
   aspect-ratio: 1; padding: 8px; margin: 0 auto 8px; overflow: hidden;
   border: 1px solid #374151; border-radius: 16px; background: #1f2937;
   box-shadow: 0 18px 40px rgba(0,0,0,.35);
 }
 #mazeCanvas { display: block; width: 100%; height: 100%; border-radius: 10px; touch-action: none; }
 #levelCounter { position: absolute; top: 12px; right: 12px; z-index: 2; padding: 5px 10px; border-radius: 8px; background: rgba(0,0,0,.55); font-size: 15px; }
-#gameControls { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: stretch; gap: 8px; width: min(100%, 512px); padding-bottom: 12px; }
+#gameControls { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: stretch; gap: 8px; width: min(100%,512px); padding-bottom: 12px; }
 #gameControls > :first-child, #gameActionButtons, #startBtn { grid-column: 1 / -1; }
-#gameControls > div:first-child { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+#gameStatus { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; width: 100%; }
 #timer, #keyIndicator, #shieldIndicator, #healthBar { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 8px; border: 1px solid #374151; border-radius: 10px; background: #1f2937; }
-#timer { grid-column: 1 / -1; font: 700 18px ui-monospace, monospace; }
+#timer { grid-column: 1 / -1; font: 700 18px ui-monospace,monospace; }
 #keyIndicator, #shieldIndicator { gap: 8px; }
 #sneakIndicator { display: flex; align-items: center; gap: 5px; padding: 5px; border-radius: 8px; }
-#sneakBtn { grid-column: 1 / -1; background: #374151; }
+#sneakBtn { grid-column: 1 / -1; background: #374151; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 #sneakBtn.active { background: #0891b2; }
 #healthBar { grid-column: 1 / -1; gap: 8px; }
 #healthBar .health-icon { font-size: 30px; }
@@ -98,13 +99,26 @@ input { max-width: 100%; }
   border-color: #99f6e4;
 }
 #startBtn { background: #22c55e; color: #052e16; }
-.modal-transition { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(0,0,0,.74); transition: opacity .25s, transform .25s; }
+
+/* Every game dialog stays above the mobile menu and scrolls within the safe area. */
+.modal-transition {
+  position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center;
+  padding: max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));
+  overflow-y: auto; overscroll-behavior: contain; background: rgba(0,0,0,.74);
+  transition: opacity .25s, transform .25s;
+}
 .modal-transition.pointer-events-none { pointer-events: none; }
 .modal-transition.opacity-0 { opacity: 0; }
 .modal-transition.opacity-100 { opacity: 1; }
 .modal-transition.scale-95 { transform: scale(.95); }
 .modal-transition.scale-100 { transform: scale(1); }
-.modal-transition > div { width: min(100%, 460px); max-height: calc(100dvh - 24px); overflow: auto; padding: clamp(18px,3vw,32px); border: 1px solid #0891b2; border-radius: 18px; background: #1f2937; color: #f8fafc; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,.45); }
+.modal-transition > div {
+  width: min(100%,460px); min-width: 0;
+  max-height: calc(var(--mobile-viewport-height) - max(16px,env(safe-area-inset-top)) - max(16px,env(safe-area-inset-bottom)));
+  overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; overflow-wrap: anywhere;
+  padding: clamp(18px,3vw,32px); border: 1px solid #0891b2; border-radius: 18px;
+  background: #1f2937; color: #f8fafc; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,.45);
+}
 .modal-transition h2 { margin: 0 0 16px; font-size: 1.6rem; font-weight: 800; }
 .modal-transition p { margin: 0 0 12px; color: #e5e7eb; line-height: 1.5; }
 #winModal > div > div { display: flex; flex-direction: column; gap: 12px; margin-top: 20px; }
@@ -116,63 +130,102 @@ input { max-width: 100%; }
 #gameOverModal > div { border-color: #ef4444; }
 #gameOverModal .playAgainBtn { width: 100%; background: #b91c1c; border-color: #f87171; color: #fff1f2; }
 #gameOverModal .playAgainBtn:hover, #gameOverModal .playAgainBtn:focus-visible { background: #991b1b; }
+#saveNameModal, #loadGameModal { z-index: 1100; }
 #saveNameModal > div { border-color: #eab308; }
 #saveNameModal > div > div:last-child { display: flex; gap: 12px; }
 #saveNameModal > div > div:last-child button { flex: 1; min-width: 0; }
+#saveNameInput { width: 100%; min-height: 44px; margin-bottom: 16px; padding: 12px; border: 1px solid #4b5563; border-radius: 8px; background: #374151; color: white; font-size: 16px; }
 #confirmSaveBtn { background: #15803d; border-color: #4ade80; color: #f0fdf4; }
 #cancelSaveBtn, #cancelLoadBtn { background: #475569; border-color: #94a3b8; color: #f8fafc; }
 #confirmSaveBtn:hover, #cancelSaveBtn:hover, #cancelLoadBtn:hover { filter: brightness(1.15); }
 #loadGameModal > div { border-color: #3b82f6; }
+#existingSavesList, #loadSavesContainer { margin-bottom: 16px; padding: 8px; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; border-radius: 8px; background: #374151; }
+#existingSavesList { max-height: min(10rem,calc(var(--mobile-viewport-height) * .3)); }
+#loadSavesContainer { max-height: min(15rem,calc(var(--mobile-viewport-height) * .45)); }
 #existingSavesContainer > button { width: 100%; background: #1d4ed8; border-color: #60a5fa; color: white; }
 .save-item { min-width: 0; }
 .save-item .name { overflow-wrap: anywhere; }
 .save-item .delete-btn { background: #b91c1c; border-color: #f87171; color: white; }
 .save-item .delete-btn:hover, .save-item .delete-btn:focus-visible { background: #991b1b; }
+
+/* Native equivalents of the new source markup's Tailwind utility classes. */
+.border-green-500, #mobileNextLevelModal > div { border-color: #22c55e; }
+.text-green-300, #mobileNextLevelModal h2 { color: #86efac; }
+.bg-green-600, #mobileNextLevelBtn { background-color: #16a34a; }
+.hover\:bg-green-700:hover, #mobileNextLevelBtn:hover:not(:disabled), #mobileNextLevelBtn:focus-visible { background-color: #15803d; }
+.mb-3, #mobileNextLevelModal h2 { margin-bottom: 12px; }
+.mb-5, #mobileNextLevelModal p { margin-bottom: 20px; }
+.p-6, #mobileNextLevelModal > div { padding: 24px; }
+#mobileNextLevelModal, .mobile-next-level-modal { display: none; z-index: 1200; }
+.mobile-next-level-modal[aria-hidden="true"] { visibility: hidden; }
+#mobileNextLevelModal > div { width: min(100%,384px); }
+#mobileNextLevelBtn { width: 100%; min-height: 46px; border-color: #4ade80; color: #f0fdf4; }
+#mobileNextLevelBtn:focus-visible { outline: 2px solid #bbf7d0; outline-offset: 3px; }
+
 #audioActivationOverlay { position: fixed; inset: 0; z-index: 10000; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left)); background: rgba(0,0,0,.92); color: white; text-align: center; font-size: 1.25rem; }
 #audioActivationOverlay.hidden { display: none; }
 #audioActivationOverlay button { min-height: 48px; margin-top: 16px; background: #0891b2; }
 .hidden { display: none !important; }
-#mobileTopBar, #mobileDpad { display: none; }
-#mobileActionDock, #mobileExtras, #mobileExtrasPanel { display: contents; }
+#mobileTopBar, #mobileJoystick { display: none; }
+.mobile-action-icon { display: none; }
+.desktop-action-icon { display: inline-flex; }
+.mobile-action-label { display: contents; }
+.mobile-action-icon svg { display: block; width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#mobileActionDock, #mobileActionStack, #mobileExtras, #mobileExtrasPanel { display: contents; }
 .mobile-info-only { display: none; }
-@media (max-width: 767px) {
+
+/* Coarse-pointer landscape uses the same complete phone UI before its size overrides. */
+@media (max-width: 767px), (max-width: 1023px) and (hover: none) and (pointer: coarse) and (orientation: landscape) {
   html, body { background: #0b1220; }
-  body { min-height: 100dvh; height: 100dvh; overflow: hidden; justify-content: flex-start; padding: max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left)); }
+  body.flex { min-height: var(--mobile-viewport-height); height: var(--mobile-viewport-height); overflow-x: hidden; overflow-y: auto; justify-content: flex-start; padding: max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left)); }
   #gameHeader, #languageControls { display: none; }
-  #mobileTopBar { display: flex; align-items: center; justify-content: space-between; width: 100%; max-width: 32rem; min-height: 42px; padding: 0 2px 6px; color: #e5e7eb; font-weight: 800; }
-  #mobileTopBar button { width: 42px; min-height: 38px; padding: 6px; border: 1px solid #374151; border-radius: 10px; background: #1f2937; color: white; font-size: 1.25rem; line-height: 1; }
-  #gameLayout { display: block; width: 100%; max-width: 32rem; }
-  #mazePanel { width: min(100%,42dvh,max(150px,calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 390px)),480px); max-width: none; height: auto; aspect-ratio: 1; margin: 0 auto .55rem; padding: 6px; overflow: visible; border-radius: 14px; }
+  #mobileTopBar { display: flex; flex: 0 0 auto; align-items: center; justify-content: space-between; gap: 8px; width: 100%; max-width: 32rem; min-height: 42px; padding: 0 2px 6px; color: #e5e7eb; font-weight: 800; }
+  #mobileTopBar > span { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  #mobileTopBar button { flex: 0 0 auto; width: 42px; min-height: 38px; padding: 6px; border: 1px solid #374151; border-radius: 10px; background: #1f2937; color: white; font-size: 1.25rem; line-height: 1; }
+  #gameLayout { display: block; flex: 0 0 auto; width: 100%; max-width: 32rem; }
+  #mazePanel { width: min(100%,calc(var(--mobile-viewport-height) * .42),max(112px,calc(var(--mobile-viewport-height) - max(8px,env(safe-area-inset-top)) - max(12px,env(safe-area-inset-bottom)) - 360px)),480px); max-width: none; height: auto; aspect-ratio: 1; margin: 0 auto .55rem; padding: 6px; overflow: visible; border-radius: 14px; }
   #mazeCanvas { border-radius: 9px; }
   #mazeHud { position: absolute; top: 10px; left: 10px; right: 10px; display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; z-index: 3; pointer-events: none; }
   #levelCounter, #distanceIndicator { position: static !important; display: block; max-width: 48%; padding: 5px 8px; border-radius: 8px; background: rgba(3,7,18,.78); color: white; font-size: .78rem; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   #distanceIndicator.hidden { display: none !important; }
-  #gameControls { display: flex; flex-direction: column; gap: .45rem; width: 100%; padding: 0 0 4px; }
-  #gameStatus { display: grid; grid-template-columns: 1fr 1.15fr .75fr; gap: 4px; width: 100%; }
-  #timer { grid-column: auto; min-width: 0; min-height: 38px; padding: 4px; font-size: .82rem; white-space: nowrap; }
+  #gameControls { display: flex; flex-direction: column; align-items: stretch; gap: .45rem; width: 100%; min-width: 0; padding: 0 0 4px; }
+  #gameControls.space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 0; }
+  #gameStatus { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.15fr) minmax(0,.75fr); gap: 4px; width: 100%; }
+  #timer { grid-column: auto; min-width: 0; min-height: 38px; padding: 4px; font-size: .82rem; line-height: 1.25; white-space: nowrap; }
   #keyIndicator, #shieldIndicator { min-width: 0; min-height: 38px; padding: 4px; font-size: .76rem; overflow: hidden; gap: 4px; }
   #keyIndicator span, #shieldIndicator span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   #keyIndicator svg { width: 20px; height: 20px; flex: 0 0 auto; }
+  #shieldIndicator > span { font-size: inherit; line-height: 1.25; }
   #sneakIndicator { display: none; }
   #healthBar { min-height: 30px; padding: 2px; gap: 4px; }
-  #healthBar .health-icon { font-size: 21px; }
-  #mobileActionDock { display: grid; grid-template-columns: minmax(128px,40%) 1fr; align-items: center; gap: .5rem; width: 100%; padding: .45rem; border: 1px solid #263449; border-radius: 16px; background: linear-gradient(135deg,#111c2e,#17253a); box-shadow: 0 10px 24px rgba(0,0,0,.24); }
-  #mobileDpad { display: grid; grid-template-columns: repeat(3,1fr); grid-template-rows: repeat(3,1fr); gap: 4px; width: min(38vw,144px); aspect-ratio: 1; margin: auto; }
-  #mobileDpad button, #mobileDpad .dpad-center { display: flex; align-items: center; justify-content: center; min-height: 0; width: 100%; height: 100%; padding: 0; border: 1px solid #3c5878; border-radius: 12px; background: #253a55; color: #e0f2fe; box-shadow: inset 0 -3px 0 rgba(0,0,0,.2); font-size: 1.05rem; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-  #mobileDpad button:active, #mobileDpad button.pressed { background: #0891b2; border-color: #67e8f9; transform: translateY(1px); }
-  #mobileDpad button[data-direction="up"] { grid-column: 2; grid-row: 1; }
-  #mobileDpad button[data-direction="left"] { grid-column: 1; grid-row: 2; }
-  #mobileDpad .dpad-center { grid-column: 2; grid-row: 2; color: #64748b; background: #182a40; font-size: .65rem; }
-  #mobileDpad button[data-direction="right"] { grid-column: 3; grid-row: 2; }
-  #mobileDpad button[data-direction="down"] { grid-column: 2; grid-row: 3; }
-  #mobileActionStack { display: grid; gap: .55rem; min-width: 0; }
-  #mobileActionStack button, #gameActionButtons button, #startBtn { min-height: 48px; padding: 9px 8px; font-size: .86rem; }
-  #sneakBtn { min-height: 56px; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  #healthBar .health-icon { font-size: 21px; line-height: 1.2; }
+  #mobileActionDock { display: grid; grid-template-columns: minmax(128px,40%) minmax(0,1fr); align-items: center; gap: .5rem; width: 100%; padding: .45rem; border: 1px solid #263449; border-radius: 16px; background: linear-gradient(135deg,#111c2e,#17253a); box-shadow: 0 10px 24px rgba(0,0,0,.24); }
+  #mobileJoystick { position: relative; display: grid; place-items: center; width: min(100%,38vw,144px); aspect-ratio: 1; margin: auto; color: #dbeafe; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  .mobile-joystick-ring { position: absolute; inset: 5%; display: grid; place-items: center; border: 2px solid rgba(191,219,254,.52); border-radius: 50%; background: radial-gradient(circle,rgba(148,163,184,.12) 0 38%,rgba(30,64,175,.08) 39% 67%,rgba(15,23,42,.08) 68% 100%); box-shadow: 0 0 0 8px rgba(96,165,250,.07), inset 0 0 24px rgba(147,197,253,.12), 0 8px 22px rgba(0,0,0,.24); pointer-events: none; }
+  .mobile-joystick-ring::before, .mobile-joystick-ring::after { content: ''; position: absolute; border-radius: 50%; pointer-events: none; }
+  .mobile-joystick-ring::before { inset: 13%; border: 1px dashed rgba(191,219,254,.22); }
+  .mobile-joystick-ring::after { width: 8px; height: 8px; background: rgba(191,219,254,.55); box-shadow: 0 0 12px rgba(125,211,252,.7); }
+  /* Source JS sets knob.style.transform to translate3d(xpx,ypx,0) and resets it on release. */
+  #mobileJoystickKnob { position: absolute; top: 33%; left: 33%; z-index: 1; width: 34%; aspect-ratio: 1; border: 2px solid rgba(224,242,254,.92); border-radius: 50%; background: radial-gradient(circle at 35% 30%,#67e8f9,#0e7490 62%,#164e63 100%); box-shadow: 0 5px 12px rgba(0,0,0,.35), 0 0 16px rgba(34,211,238,.38); transform: translate3d(var(--joystick-x,0px),var(--joystick-y,0px),0); will-change: transform; transition: box-shadow .12s ease; pointer-events: none; }
+  #mobileJoystick.active { cursor: grabbing; }
+  #mobileJoystick.active .mobile-joystick-ring { border-color: rgba(103,232,249,.92); box-shadow: 0 0 0 8px rgba(34,211,238,.1), inset 0 0 24px rgba(103,232,249,.2), 0 8px 22px rgba(0,0,0,.24); }
+  #mobileJoystick.active #mobileJoystickKnob { box-shadow: 0 5px 12px rgba(0,0,0,.4), 0 0 22px rgba(34,211,238,.72); }
+  .mobile-joystick-hint { position: absolute; bottom: 12%; z-index: 1; max-width: 90%; color: rgba(219,234,254,.66); font-size: .58rem; line-height: 1.2; letter-spacing: .08em; white-space: nowrap; pointer-events: none; transition: opacity .12s ease; }
+  #mobileJoystick.active .mobile-joystick-hint { opacity: 0; }
+  #mobileActionStack { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: stretch; gap: .45rem; min-width: 0; }
+  #mobileActionStack > button { grid-column: auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-width: 0; min-height: 70px; padding: 7px 4px; font-size: .72rem; line-height: 1.1; overflow-wrap: anywhere; touch-action: manipulation; transform: none; }
+  #mobileActionStack .mobile-action-icon { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; }
+  #mobileActionStack .desktop-action-icon { display: none; }
+  #mobileActionStack .mobile-action-label { display: block; max-width: 100%; text-align: center; }
+  #mobileActionStack #shieldCooldownText { display: block; font-size: .66rem; }
+  #mobileActionStack #sneakBtn { touch-action: none; }
+  #mobileActionStack button:focus-visible, #mobileJoystick:focus-visible { outline: 2px solid #67e8f9; outline-offset: 3px; }
   #sneakBtn.active { box-shadow: 0 0 0 2px #67e8f9, 0 0 18px rgba(34,211,238,.35); }
-  #gameActionButtons { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; width: 100%; }
+  #gameActionButtons { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .5rem; width: 100%; }
+  #gameActionButtons button, #startBtn { min-width: 0; min-height: 44px; padding: 9px 8px; font-size: .86rem; }
   #startBtn { width: 100%; }
   #mobileExtras { display: block; position: fixed; inset: 0; z-index: 900; pointer-events: none; }
-  #mobileExtrasPanel { display: block; visibility: hidden; position: absolute; top: max(54px,calc(env(safe-area-inset-top) + 46px)); right: 8px; width: min(86vw,320px); max-height: calc(100dvh - 70px); overflow: auto; padding: 16px; border: 1px solid #3b82f6; border-radius: 16px; background: rgba(15,23,42,.98); box-shadow: 0 18px 50px rgba(0,0,0,.45); opacity: 0; transform: translateY(-8px) scale(.98); transition: opacity .18s ease,transform .18s ease; }
+  #mobileExtrasPanel { display: block; visibility: hidden; position: absolute; top: max(54px,calc(env(safe-area-inset-top) + 46px)); right: max(8px,env(safe-area-inset-right)); width: min(86vw,320px,calc(100vw - max(8px,env(safe-area-inset-left)) - max(8px,env(safe-area-inset-right)))); max-height: calc(var(--mobile-viewport-height) - max(54px,calc(env(safe-area-inset-top) + 46px)) - max(12px,env(safe-area-inset-bottom))); overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 16px; border: 1px solid #3b82f6; border-radius: 16px; background: rgba(15,23,42,.98); box-shadow: 0 18px 50px rgba(0,0,0,.45); opacity: 0; transform: translateY(-8px) scale(.98); transition: opacity .18s ease,transform .18s ease; }
   .mobile-info-only { display: block; }
   #mobileExtras.open { pointer-events: none; }
   #mobileExtras.open #mobileExtrasPanel { visibility: visible; opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
@@ -184,12 +237,30 @@ input { max-width: 100%; }
   #mobileLanguageControls { display: grid; grid-template-columns: repeat(3,1fr); gap: 6px; margin: 10px 0 14px; }
   #mobileLanguageControls .lang-btn { min-height: 38px; padding: 5px; font-size: .8rem; }
   .mobile-extra-actions { display: grid; gap: 8px; }
+  #mobileNextLevelModal, .mobile-next-level-modal { display: flex; }
 }
 @media (max-width: 380px) {
-  #mobileActionDock { grid-template-columns: minmax(132px,40%) 1fr; gap: .5rem; padding: .45rem; }
-  #mobileDpad { width: min(40vw,148px); }
-  #mobileDpad button, #mobileDpad .dpad-center { border-radius: 9px; font-size: .9rem; }
-  #mobileActionStack button, #gameActionButtons button, #startBtn { font-size: .78rem; }
+  #mobileActionDock { grid-template-columns: minmax(112px,40%) minmax(0,1fr); gap: .5rem; padding: .45rem; }
+  #mobileJoystick { width: min(100%,38vw,136px); }
+  #mobileActionStack > button { min-height: 66px; font-size: .68rem; }
+  #mobileActionStack .mobile-action-icon svg { width: 27px; height: 27px; }
+  #gameActionButtons button, #startBtn { font-size: .78rem; }
+}
+/* Short portrait screens reserve room for actions before giving the remaining height to the map. */
+@media (max-width: 767px) and (orientation: portrait) and (max-height: 700px) {
+  body.flex { padding-top: max(6px,env(safe-area-inset-top)); padding-bottom: max(8px,env(safe-area-inset-bottom)); }
+  #mobileTopBar { min-height: 38px; padding-bottom: 2px; }
+  #mobileTopBar button { min-height: 36px; }
+  #mazePanel { width: min(100%,calc(var(--mobile-viewport-height) * .42),max(96px,calc(var(--mobile-viewport-height) - max(6px,env(safe-area-inset-top)) - max(8px,env(safe-area-inset-bottom)) - 314px)),480px); margin-bottom: 8px; }
+  #gameControls { gap: 6px; }
+  #timer, #keyIndicator, #shieldIndicator { min-height: 34px; font-size: .75rem; }
+  #healthBar { min-height: 28px; padding: 1px; }
+  #healthBar .health-icon { font-size: 19px; }
+  #mobileJoystick { width: min(100%,calc(var(--mobile-viewport-height) * .2),112px); }
+  #mobileActionStack > button { min-height: 62px; padding: 6px 3px; font-size: .66rem; }
+  #mobileActionStack .mobile-action-icon svg { width: 26px; height: 26px; }
+  #gameActionButtons button { padding: 7px 6px; }
+  #mobileNextLevelModal > div { padding: 18px; }
 }
 @media (min-width: 768px) and (max-width: 1023px) {
   #mazePanel { margin-bottom: 3.75rem; }
@@ -214,8 +285,8 @@ input { max-width: 100%; }
   #gameStatus { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; width: 100%; }
   #timer { grid-column: 1 / -1; }
   #healthBar { width: 100%; min-height: 48px; }
-  #mobileDpad { display: none; }
-  #mobileActionStack { display: grid; grid-template-columns: 1fr; gap: 8px; width: 100%; }
+  #mobileJoystick { display: none; }
+  #mobileActionStack { display: contents; }
   #mobileActionStack > button { width: 100%; }
   #gameActionButtons { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; width: 100%; }
   #gameActionButtons > button, #startBtn { width: 100%; }
@@ -226,31 +297,27 @@ input { max-width: 100%; }
 @media (min-width: 768px) and (max-width: 1023px) and (orientation: landscape) and (max-height: 600px) {
   body { justify-content: flex-start; }
   #gameLayout { flex-direction: row; align-items: flex-start; }
-  #mazePanel { width: min(54vw, 68vh); margin: 0 8px 3.75rem 0; }
-  #gameControls { width: min(42vw, 304px); max-height: 88vh; overflow-y: auto; }
+  #mazePanel { width: min(54vw,68vh); margin: 0 8px 3.75rem 0; }
+  #gameControls { width: min(42vw,304px); max-height: 88vh; overflow-y: auto; }
 }
 @media (max-width: 1023px) and (hover: none) and (pointer: coarse) and (orientation: landscape) {
-  body { position: relative; display: block; min-height: 0; height: 100dvh; overflow: hidden; padding: max(6px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left)); }
-  #gameHeader, #languageControls { display: none; }
-  #mobileTopBar { display: flex; position: absolute; top: max(2px,env(safe-area-inset-top)); left: 8px; right: 8px; width: auto; min-height: 34px; padding: 0; z-index: 10; }
-  #mobileTopBar button { min-height: 32px; width: 38px; }
-  #gameLayout { display: grid; grid-template-columns: minmax(0,1fr) minmax(250px,42vw); grid-template-rows: minmax(0,1fr); align-items: center; gap: 8px; width: 100%; max-width: none; height: calc(100dvh - max(12px,env(safe-area-inset-top)) - max(12px,env(safe-area-inset-bottom)) - 42px); margin-top: 40px; }
-  #mazePanel { width: min(100%,72dvh,calc(100vw - 42vw - 28px)); max-width: none; height: auto; aspect-ratio: 1; margin: 0 auto; padding: 6px; }
-  #gameControls { display: grid; grid-template-columns: 1fr 1fr; align-content: center; gap: 5px; width: 100%; max-height: 100%; overflow-y: auto; padding: 0 2px 6px; }
+  body.flex { position: relative; display: block; min-height: 0; height: var(--mobile-viewport-height); overflow: hidden; padding: max(6px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left)); }
+  #mobileTopBar { position: absolute; top: max(2px,env(safe-area-inset-top)); left: max(8px,env(safe-area-inset-left)); right: max(8px,env(safe-area-inset-right)); width: auto; max-width: none; min-height: 36px; padding: 0; z-index: 10; }
+  #mobileTopBar button { min-height: 34px; width: 40px; }
+  #gameLayout { display: grid; grid-template-columns: minmax(0,1fr) minmax(250px,42vw); grid-template-rows: minmax(0,1fr); align-items: center; gap: 8px; width: 100%; max-width: none; height: calc(var(--mobile-viewport-height) - max(6px,env(safe-area-inset-top)) - max(6px,env(safe-area-inset-bottom)) - 40px); margin-top: 40px; }
+  #mazePanel { width: min(100%,calc(var(--mobile-viewport-height) * .72),calc(var(--mobile-viewport-height) - max(6px,env(safe-area-inset-top)) - max(6px,env(safe-area-inset-bottom)) - 40px)); max-width: none; height: auto; aspect-ratio: 1; margin: 0 auto; padding: 6px; }
+  #gameControls { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-content: start; gap: 5px; width: 100%; min-height: 0; max-height: 100%; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 0 2px 6px; }
   #gameStatus, #healthBar, #mobileActionDock, #gameActionButtons, #startBtn { grid-column: 1 / -1; }
-  #gameStatus { grid-template-columns: 1fr 1.15fr .75fr; gap: 4px; }
+  #gameStatus { grid-template-columns: minmax(0,1fr) minmax(0,1.15fr) minmax(0,.75fr); gap: 4px; }
+  #levelCounter { max-width: 48%; font-size: .78rem; white-space: nowrap; }
   #timer, #keyIndicator, #shieldIndicator { min-height: 34px; padding: 4px; font-size: .75rem; }
   #healthBar { min-height: 28px; padding: 1px; }
   #healthBar .health-icon { font-size: 19px; }
-  #mobileActionDock { grid-template-columns: minmax(112px,38%) 1fr; gap: .45rem; padding: .35rem; }
-  #mobileDpad { width: min(32dvh,128px); }
-  #mobileActionStack button, #gameActionButtons button, #startBtn { min-height: 42px; padding: 6px; font-size: .78rem; }
-  #sneakBtn { min-height: 46px; }
-  #mobileExtras { display: block; position: fixed; inset: 0; z-index: 900; pointer-events: none; }
-  #mobileExtrasPanel { display: block; visibility: hidden; position: absolute; top: max(42px,calc(env(safe-area-inset-top) + 38px)); right: 8px; width: min(38vw,340px); max-height: calc(100dvh - 54px); overflow: auto; padding: 12px; border: 1px solid #3b82f6; border-radius: 14px; background: rgba(15,23,42,.98); box-shadow: 0 18px 50px rgba(0,0,0,.45); opacity: 0; transform: translateY(-8px); transition: opacity .18s ease,transform .18s ease; }
-  .mobile-info-only { display: block; }
-  #mobileExtras.open { pointer-events: none; }
-  #mobileExtras.open #mobileExtrasPanel { visibility: visible; opacity: 1; transform: translateY(0); pointer-events: auto; }
-  body[data-game-state="PREGAME"] #mobileActionDock, body[data-game-state="PREGAME"] #healthBar, body[data-game-state="PREGAME"] #gameActionButtons { display: none; }
-  body[data-game-state="RUNNING"] #startBtn, body[data-game-state="PAUSED"] #startBtn { display: none; }
+  #mobileActionDock { grid-template-columns: minmax(112px,38%) minmax(0,1fr); gap: .45rem; padding: .35rem; }
+  #mobileJoystick { width: min(100%,calc(var(--mobile-viewport-height) * .32),128px); }
+  #mobileActionStack > button { min-height: 56px; padding: 5px 3px; font-size: .66rem; }
+  #mobileActionStack .mobile-action-icon svg { width: 24px; height: 24px; }
+  #gameActionButtons button, #startBtn { min-height: 44px; padding: 6px; font-size: .78rem; }
+  #mobileExtrasPanel { top: max(42px,calc(env(safe-area-inset-top) + 38px)); right: max(8px,env(safe-area-inset-right)); width: min(340px,max(240px,38vw),calc(100vw - max(8px,env(safe-area-inset-left)) - max(8px,env(safe-area-inset-right)))); max-height: calc(var(--mobile-viewport-height) - max(42px,calc(env(safe-area-inset-top) + 38px)) - max(6px,env(safe-area-inset-bottom))); padding: 12px; border-radius: 14px; transform: translateY(-8px); }
+  #mobileExtras.open #mobileExtrasPanel { transform: translateY(0); }
 }
