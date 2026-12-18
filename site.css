@@ -16,6 +16,32 @@ button {
 }
 button:disabled { background: #4b5563 !important; color: #d1d5db; cursor: not-allowed; box-shadow: none; }
 button:hover:not(:disabled) { filter: brightness(1.12); }
+.desktop-key-hint { display: none; }
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  .desktop-key-hint {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    min-width: 30px;
+    margin-left: auto;
+    padding: 3px 7px;
+    border: 1px solid rgba(226,232,240,.42);
+    border-bottom-width: 3px;
+    border-radius: 6px;
+    background: rgba(15,23,42,.72);
+    color: #e2e8f0;
+    font: 800 .7rem/1.2 ui-monospace,SFMono-Regular,Consolas,monospace;
+    letter-spacing: .04em;
+    white-space: nowrap;
+  }
+  #sneakBtn, #shieldBtn, #pauseBtn, #toggleViewBtn, #loadGameBtn, #winModal .playAgainBtn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+}
 input { max-width: 100%; }
 #gameHeader { display: block; width: 100%; max-width: 896px; margin: 0 auto 8px; text-align: center; }
 #gameHeader #title { display: block; width: 100%; margin: 8px 0; color: #22d3ee; font-size: clamp(1.8rem, 6vw, 3rem); font-weight: 800; }
