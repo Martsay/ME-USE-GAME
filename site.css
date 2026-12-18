@@ -1,0 +1,87 @@
+/* Offline stylesheet for the static-hosted maze. No third-party CDN required. */
+* { box-sizing: border-box; }
+html { min-height: 100%; background: #111827; }
+body {
+  margin: 0; min-height: 100vh; min-height: 100dvh; padding: 8px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  overflow-x: hidden; overflow-y: auto; background: #111827; color: #f9fafb;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+button, input { font: inherit; }
+button {
+  min-height: 42px; padding: 10px 14px; border: 1px solid rgba(255,255,255,.12);
+  border-radius: 9px; color: #fff; font-weight: 700; cursor: pointer;
+  box-shadow: 0 5px 12px rgba(0,0,0,.2); touch-action: manipulation;
+}
+button:disabled { background: #4b5563 !important; color: #d1d5db; cursor: not-allowed; box-shadow: none; }
+button:hover:not(:disabled) { filter: brightness(1.12); }
+input { max-width: 100%; }
+body > div:first-of-type { width: 100%; max-width: 896px; margin: 0 auto 8px; text-align: center; }
+#title { margin: 8px 0; color: #22d3ee; font-size: clamp(1.8rem, 6vw, 3rem); font-weight: 800; }
+#subtitle { margin: 4px 0; color: #d1d5db; }
+body > div:nth-of-type(2) { display: flex; justify-content: center; gap: 8px; margin: 8px 0 12px; }
+.lang-btn { min-height: 36px; padding: 5px 12px; background: #1f2937; border-color: #4b5563; }
+.lang-btn.active { background: #0891b2; }
+#gameLayout { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; width: 100%; max-width: 1152px; }
+#mazePanel {
+  position: relative; width: min(100%, 38vh, 512px); width: min(100%, 38dvh, 512px);
+  aspect-ratio: 1; padding: 8px; margin: 0 auto 8px; overflow: hidden;
+  border: 1px solid #374151; border-radius: 16px; background: #1f2937;
+  box-shadow: 0 18px 40px rgba(0,0,0,.35);
+}
+#mazeCanvas { display: block; width: 100%; height: 100%; border-radius: 10px; touch-action: none; }
+#levelCounter { position: absolute; top: 12px; right: 12px; z-index: 2; padding: 5px 10px; border-radius: 8px; background: rgba(0,0,0,.55); font-size: 15px; }
+#gameControls { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: stretch; gap: 8px; width: min(100%, 512px); padding-bottom: 12px; }
+#gameControls > :first-child, #gameActionButtons, #startBtn { grid-column: 1 / -1; }
+#gameControls > div:first-child { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+#timer, #keyIndicator, #shieldIndicator, #healthBar { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 8px; border: 1px solid #374151; border-radius: 10px; background: #1f2937; }
+#timer { grid-column: 1 / -1; font: 700 18px ui-monospace, monospace; }
+#keyIndicator, #shieldIndicator { gap: 8px; }
+#sneakIndicator { display: flex; align-items: center; gap: 5px; padding: 5px; border-radius: 8px; }
+#sneakBtn { grid-column: 1 / -1; background: #374151; }
+#sneakBtn.active { background: #0891b2; }
+#healthBar { grid-column: 1 / -1; gap: 8px; }
+#healthBar .health-icon { font-size: 30px; }
+#shieldBtn { grid-column: 1 / -1; background: #eab308; color: #111827; }
+#gameActionButtons { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+#pauseBtn { background: #6366f1; }
+#resetBtn { background: #b91c1c; }
+#toggleViewBtn { background: #7c3aed; }
+#loadGameBtn { background: #2563eb; }
+#startBtn { background: #22c55e; color: #052e16; }
+.modal-transition { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(0,0,0,.74); transition: opacity .25s, transform .25s; }
+.modal-transition.pointer-events-none { pointer-events: none; }
+.modal-transition.opacity-0 { opacity: 0; }
+.modal-transition.opacity-100 { opacity: 1; }
+.modal-transition.scale-95 { transform: scale(.95); }
+.modal-transition.scale-100 { transform: scale(1); }
+.modal-transition > div { width: min(100%, 460px); max-height: calc(100dvh - 24px); overflow: auto; padding: 22px; border: 1px solid #0891b2; border-radius: 18px; background: #1f2937; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,.45); }
+#gameOverModal > div { border-color: #ef4444; }
+#saveNameModal > div { border-color: #eab308; }
+#loadGameModal > div { border-color: #3b82f6; }
+.save-item { min-width: 0; }
+.save-item .name { overflow-wrap: anywhere; }
+#audioActivationOverlay { position: fixed; inset: 0; z-index: 10000; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left)); background: rgba(0,0,0,.92); color: white; text-align: center; font-size: 1.25rem; }
+#audioActivationOverlay.hidden { display: none; }
+#audioActivationOverlay button { min-height: 48px; margin-top: 16px; background: #0891b2; }
+.hidden { display: none !important; }
+@media (max-width: 1023px) {
+  #mazePanel { margin-bottom: 3.75rem; }
+  #levelCounter {
+    top: auto !important; bottom: -3rem; right: 8px !important; left: auto;
+    max-width: calc(100% - 1rem); white-space: nowrap; font-size: .95rem;
+  }
+}
+@media (min-width: 1024px) {
+  body { padding: 16px; }
+  #gameLayout { flex-direction: row; align-items: center; }
+  #mazePanel { width: min(50vw, 70vh, 576px); margin: 0 12px 0 0; }
+  #gameControls { width: 256px; }
+}
+@media (max-width: 1023px) and (orientation: landscape) and (max-height: 600px) {
+  body { justify-content: flex-start; }
+  #gameLayout { flex-direction: row; align-items: flex-start; }
+  #mazePanel { width: min(54vw, 68vh); margin: 0 8px 3.75rem 0; }
+  #gameControls { width: min(42vw, 304px); max-height: 88vh; overflow-y: auto; }
+}
