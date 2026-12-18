@@ -51,7 +51,26 @@ body > div:nth-of-type(2) { display: flex; justify-content: center; gap: 8px; ma
 #pauseBtn { background: #6366f1; }
 #resetBtn { background: #b91c1c; }
 #toggleViewBtn { background: #7c3aed; }
-#loadGameBtn { background: #2563eb; }
+#loadGameBtn {
+  background: #0f766e;
+  border-color: #5eead4;
+  color: #ecfeff;
+  box-shadow: 0 5px 14px rgba(13,148,136,.34);
+}
+#loadGameBtn:hover:not(:disabled), #loadGameBtn:focus-visible {
+  background: #115e59;
+  border-color: #99f6e4;
+}
+.save-item .load-btn {
+  background: #0f766e;
+  border: 1px solid #5eead4;
+  color: #ecfeff;
+  box-shadow: 0 2px 6px rgba(13,148,136,.35);
+}
+.save-item .load-btn:hover, .save-item .load-btn:focus-visible {
+  background: #115e59;
+  border-color: #99f6e4;
+}
 #startBtn { background: #22c55e; color: #052e16; }
 .modal-transition { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(0,0,0,.74); transition: opacity .25s, transform .25s; }
 .modal-transition.pointer-events-none { pointer-events: none; }
