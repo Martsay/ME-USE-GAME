@@ -65,8 +65,13 @@ input { max-width: 100%; }
 #timer, #keyIndicator, #shieldIndicator, #healthBar { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 8px; border: 1px solid #374151; border-radius: 10px; background: #1f2937; }
 #timer { grid-column: 1 / -1; font: 700 18px ui-monospace,monospace; }
 #keyIndicator, #shieldIndicator { gap: 8px; }
-.shield-charge-indicator { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 3px; padding: 2px 5px; border-radius: 5px; background: rgba(15,23,42,.72); color: #fde68a; font: 700 .78rem/1.2 ui-monospace,SFMono-Regular,Menlo,monospace; white-space: nowrap; }
-#shieldIndicator #shieldChargeCount { overflow: visible; text-overflow: clip; }
+#shieldIndicator { grid-column: 1 / -1; justify-content: space-between; gap: 10px; width: 100%; min-width: 0; }
+.shield-inventory-indicator { display: flex; flex: 1 1 auto; align-items: center; min-width: 0; gap: 6px; color: #e2e8f0; font-size: .88rem; font-weight: 700; white-space: nowrap; }
+.shield-inventory-icon { font-size: 1.15rem; }
+.shield-inventory-label { overflow: visible; }
+#shieldCount { flex: 0 0 auto; min-width: 1ch; color: #f9fafb; font-size: 1.2rem; line-height: 1; text-align: right; }
+.shield-charge-indicator { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 4px; padding: 3px 6px; border-radius: 6px; background: rgba(15,23,42,.82); color: #fde68a; font: 700 .82rem/1.2 ui-monospace,SFMono-Regular,Menlo,monospace; white-space: nowrap; }
+#shieldChargeCount { color: #fde68a; font: inherit; }
 #sneakIndicator { display: flex; align-items: center; gap: 5px; padding: 5px; border-radius: 8px; }
 #sneakBtn { grid-column: 1 / -1; background: #374151; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 #sneakBtn.active { background: #0891b2; }
@@ -207,13 +212,17 @@ input { max-width: 100%; }
   #distanceIndicator.hidden { display: none !important; }
   #gameControls { display: flex; flex-direction: column; align-items: stretch; gap: .45rem; width: 100%; min-width: 0; padding: 0 0 4px; }
   #gameControls.space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 0; }
-  #gameStatus { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.15fr) minmax(0,.75fr); gap: 4px; width: 100%; }
-  #timer { grid-column: auto; min-width: 0; min-height: 38px; padding: 4px; font-size: .82rem; line-height: 1.25; white-space: nowrap; }
-  #keyIndicator, #shieldIndicator { min-width: 0; min-height: 38px; padding: 4px; font-size: .76rem; overflow: hidden; gap: 4px; }
-  #keyIndicator span, #shieldIndicator span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #gameStatus { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 4px; width: 100%; }
+  #timer { grid-column: 1 / -1; min-width: 0; min-height: 38px; padding: 4px; font-size: .82rem; line-height: 1.25; white-space: nowrap; }
+  #keyIndicator, #shieldIndicator { min-width: 0; min-height: 38px; padding: 4px; font-size: .76rem; gap: 4px; }
+  #keyIndicator { overflow: hidden; }
+  #keyIndicator span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   #keyIndicator svg { width: 20px; height: 20px; flex: 0 0 auto; }
-  #shieldIndicator > span { font-size: inherit; line-height: 1.25; }
-  #shieldIndicator > .shield-charge-indicator { gap: 2px; padding: 2px 3px; font-size: .62rem; }
+  #shieldIndicator { grid-column: auto; overflow: visible; gap: 6px; }
+  .shield-inventory-indicator { gap: 4px; font-size: .72rem; }
+  .shield-inventory-icon { font-size: 1rem; }
+  #shieldCount { font-size: 1rem; }
+  #shieldChargeIndicator { gap: 3px; padding: 2px 4px; font-size: .68rem; }
   #sneakIndicator { display: none; }
   #healthBar { min-height: 30px; padding: 2px; gap: 4px; }
   #healthBar .health-icon { font-size: 21px; line-height: 1.2; }
@@ -294,6 +303,9 @@ input { max-width: 100%; }
   #gameActionButtons button { padding: 7px 6px; }
   #mobileNextLevelModal > div { padding: 18px; }
 }
+@media (max-width: 380px) and (orientation: portrait) and (max-height: 580px) {
+  #mazePanel { width: min(100%,calc(var(--mobile-viewport-height) * .39),max(96px,calc(var(--mobile-viewport-height) - max(6px,env(safe-area-inset-top)) - max(8px,env(safe-area-inset-bottom)) - 314px)),480px); }
+}
 @media (min-width: 768px) and (max-width: 1023px) {
   #mazePanel { margin-bottom: 3.75rem; }
   #levelCounter {
@@ -345,9 +357,15 @@ input { max-width: 100%; }
   #mazePanel { width: min(100%,calc(var(--mobile-viewport-height) * .72),calc(var(--mobile-viewport-height) - max(6px,env(safe-area-inset-top)) - max(6px,env(safe-area-inset-bottom)) - 40px)); max-width: none; height: auto; aspect-ratio: 1; margin: 0 auto; padding: 6px; }
   #gameControls { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-content: start; gap: 5px; width: 100%; min-height: 0; max-height: 100%; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 0 2px 6px; }
   #gameStatus, #healthBar, #mobileActionDock, #gameActionButtons, #startBtn { grid-column: 1 / -1; }
-  #gameStatus { grid-template-columns: minmax(0,1fr) minmax(0,1.15fr) minmax(0,.75fr); gap: 4px; }
+  #gameStatus { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 4px; }
   #levelCounter { max-width: 48%; font-size: .78rem; white-space: nowrap; }
-  #timer, #keyIndicator, #shieldIndicator { min-height: 34px; padding: 4px; font-size: .75rem; }
+  #timer { grid-column: 1 / -1; min-height: 34px; padding: 4px; font-size: .75rem; }
+   #keyIndicator, #shieldIndicator { min-height: 34px; padding: 4px; font-size: .75rem; }
+   #shieldIndicator { grid-column: auto; overflow: visible; gap: 6px; }
+   .shield-inventory-indicator { gap: 4px; font-size: .72rem; }
+   .shield-inventory-icon { font-size: 1rem; }
+   #shieldCount { font-size: 1rem; }
+   #shieldChargeIndicator { gap: 3px; padding: 2px 4px; font-size: .68rem; }
   #healthBar { min-height: 28px; padding: 1px; }
   #healthBar .health-icon { font-size: 19px; }
   #mobileActionDock { grid-template-columns: minmax(116px,38%) minmax(0,1fr); gap: .45rem; padding: .35rem; }
