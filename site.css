@@ -79,6 +79,8 @@ input { max-width: 100%; }
 #healthBar .health-icon { font-size: 30px; }
 #shieldBtn { grid-column: 1 / -1; background: #eab308; color: #111827; }
 .cooldown-text { color: #fef08a; background: #0f172a; border-radius: 4px; padding: 1px 4px; font-weight: 800; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+#shieldBtn:disabled { color: #f8fafc; }
+body[data-game-state="RUNNING"] #startBtn, body[data-game-state="PAUSED"] #startBtn { display: none; }
 #mazeHud { position: absolute; top: 12px; left: 12px; right: 12px; display: flex; justify-content: flex-end; align-items: flex-start; gap: 8px; z-index: 3; pointer-events: none; }
 #levelCounter, #distanceIndicator { max-width: 48%; padding: 6px 10px; border-radius: 8px; background: rgba(0,0,0,.55); color: white; font-size: .9rem; line-height: 1.25; }
 .mobile-extra-actions { display: flex; flex-direction: column; gap: .75rem; width: 100%; }
