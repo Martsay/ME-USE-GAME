@@ -88,7 +88,7 @@ body[data-game-state="RUNNING"] #startBtn, body[data-game-state="PAUSED"] #start
 #gameActionButtons { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
 #pauseBtn { background: #4f46e5; border-color: #818cf8; }
 #pauseBtn:hover:not(:disabled), #pauseBtn:focus-visible { background: #4338ca; }
-#resetBtn { background: #b91c1c; }
+#resetBtn { grid-column: 1 / -1; background: #b91c1c; }
 #toggleViewBtn { background: #7c3aed; }
 #loadGameBtn {
   background: #0f766e;
