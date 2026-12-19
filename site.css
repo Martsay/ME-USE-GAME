@@ -65,6 +65,8 @@ input { max-width: 100%; }
 #timer, #keyIndicator, #shieldIndicator, #healthBar { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 8px; border: 1px solid #374151; border-radius: 10px; background: #1f2937; }
 #timer { grid-column: 1 / -1; font: 700 18px ui-monospace,monospace; }
 #keyIndicator, #shieldIndicator { gap: 8px; }
+.shield-charge-indicator { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 3px; padding: 2px 5px; border-radius: 5px; background: rgba(15,23,42,.72); color: #fde68a; font: 700 .78rem/1.2 ui-monospace,SFMono-Regular,Menlo,monospace; white-space: nowrap; }
+#shieldIndicator #shieldChargeCount { overflow: visible; text-overflow: clip; }
 #sneakIndicator { display: flex; align-items: center; gap: 5px; padding: 5px; border-radius: 8px; }
 #sneakBtn { grid-column: 1 / -1; background: #374151; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 #sneakBtn.active { background: #0891b2; }
@@ -211,6 +213,7 @@ input { max-width: 100%; }
   #keyIndicator span, #shieldIndicator span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   #keyIndicator svg { width: 20px; height: 20px; flex: 0 0 auto; }
   #shieldIndicator > span { font-size: inherit; line-height: 1.25; }
+  #shieldIndicator > .shield-charge-indicator { gap: 2px; padding: 2px 3px; font-size: .62rem; }
   #sneakIndicator { display: none; }
   #healthBar { min-height: 30px; padding: 2px; gap: 4px; }
   #healthBar .health-icon { font-size: 21px; line-height: 1.2; }
