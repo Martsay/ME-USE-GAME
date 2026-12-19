@@ -18,7 +18,7 @@ button {
 button:disabled { background: #4b5563 !important; color: #d1d5db; cursor: not-allowed; box-shadow: none; }
 button:hover:not(:disabled) { filter: brightness(1.12); }
 .desktop-key-hint { display: none; }
-@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+@media (min-width: 768px) and (pointer: fine), (min-width: 1024px), (min-width: 768px) and (pointer: coarse) and (orientation: landscape) and (min-height: 601px) {
   .desktop-key-hint {
     display: inline-flex;
     align-items: center;
@@ -190,7 +190,7 @@ input { max-width: 100%; }
 .mobile-info-only { display: none; }
 
 /* Coarse-pointer landscape uses the same complete phone UI before its size overrides. */
-@media (max-width: 767px), (max-width: 1023px) and (hover: none) and (pointer: coarse) and (orientation: landscape) {
+@media (max-width: 767px), (max-width: 1023px) and (hover: none) and (pointer: coarse) and (orientation: landscape) and (max-height: 600px) {
   html, body { background: #0b1220; }
   body.flex { min-height: var(--mobile-viewport-height); height: var(--mobile-viewport-height); overflow-x: hidden; overflow-y: auto; justify-content: flex-start; padding: max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left)); }
   #gameHeader, #languageControls { display: none; }
@@ -298,7 +298,7 @@ input { max-width: 100%; }
     max-width: calc(100% - 1rem); white-space: nowrap; font-size: .95rem;
   }
 }
-@media (min-width: 1024px) {
+@media (min-width: 768px) and (pointer: fine), (min-width: 1024px), (min-width: 768px) and (pointer: coarse) and (orientation: landscape) and (min-height: 601px) {
   body { padding: 16px; }
   #gameHeader { display: block; }
   #languageControls { display: flex; }
@@ -323,7 +323,7 @@ input { max-width: 100%; }
   .mobile-extra-actions { display: grid; grid-template-columns: 1fr; gap: 8px; width: 100%; }
   .mobile-extra-actions > button { width: 100%; }
 }
-@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+@media (min-width: 768px) and (pointer: fine), (min-width: 1024px), (min-width: 768px) and (pointer: coarse) and (orientation: landscape) and (min-height: 601px) {
   .tutorial-shortcut-button { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 44px; padding: 7px 10px; border: 1px solid #0e7490; border-radius: 10px; background: linear-gradient(135deg,#164e63,#0e7490); color: #ecfeff; font-weight: 800; box-shadow: 0 5px 14px rgba(8,145,178,.25); }
   .tutorial-shortcut-button kbd { margin-left: auto; padding: 2px 7px; border: 1px solid rgba(226,232,240,.45); border-bottom-width: 3px; border-radius: 5px; color: #cffafe; font: 800 .75rem ui-monospace,monospace; }
   #saveSlotStatus { display: block; width: 100%; margin-top: -4px; padding: 7px 9px; border: 1px solid #334155; border-radius: 8px; background: rgba(15,23,42,.85); color: #bae6fd; font-size: .8rem; line-height: 1.35; text-align: center; overflow-wrap: anywhere; }
@@ -334,7 +334,7 @@ input { max-width: 100%; }
   #mazePanel { width: min(54vw,68vh); margin: 0 8px 3.75rem 0; }
   #gameControls { width: min(42vw,304px); max-height: 88vh; overflow-y: auto; }
 }
-@media (max-width: 1023px) and (hover: none) and (pointer: coarse) and (orientation: landscape) {
+@media (max-width: 1023px) and (hover: none) and (pointer: coarse) and (orientation: landscape) and (max-height: 600px) {
   body.flex { position: relative; display: block; min-height: 0; height: var(--mobile-viewport-height); overflow: hidden; padding: max(6px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left)); }
   #mobileTopBar { position: absolute; top: max(2px,env(safe-area-inset-top)); left: max(8px,env(safe-area-inset-left)); right: max(8px,env(safe-area-inset-right)); width: auto; max-width: none; min-height: 36px; padding: 0; z-index: 10; }
   #mobileTopBar button { min-height: 34px; width: 40px; }
