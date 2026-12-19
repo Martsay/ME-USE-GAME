@@ -99,6 +99,19 @@ input { max-width: 100%; }
   border-color: #99f6e4;
 }
 #startBtn { background: #22c55e; color: #052e16; }
+#saveSlotStatus, .tutorial-shortcut-button, #mobileTutorialBtn { display: none; }
+.tutorial-modal { z-index: 1300; }
+.tutorial-modal > .tutorial-dialog { width: min(100%,760px); max-height: calc(var(--mobile-viewport-height) - 32px); text-align: left; overflow-y: auto; }
+#tutorialTitle { margin: 0 0 14px; }
+.tutorial-content { display: grid; gap: 12px; }
+.tutorial-section { padding: 12px; border: 1px solid #334155; border-radius: 12px; background: rgba(15,23,42,.68); }
+.tutorial-section h3 { margin: 0 0 8px; color: #67e8f9; font-size: 1rem; }
+.tutorial-section ul { display: grid; gap: 7px; margin: 0; padding-left: 1.3rem; color: #e2e8f0; line-height: 1.5; }
+.tutorial-section kbd { display: inline-block; padding: 1px 5px; border: 1px solid #64748b; border-bottom-width: 2px; border-radius: 5px; background: #0f172a; color: #f8fafc; font: 700 .8em ui-monospace,monospace; white-space: nowrap; }
+.tutorial-close-btn { display: block; width: 100%; min-height: 44px; margin-top: 14px; background: #0e7490; border-color: #67e8f9; color: white; }
+.tutorial-close-btn:disabled { background: #334155 !important; color: #cbd5e1; }
+.tutorial-wait-hint { margin: 12px 0 0; color: #facc15; font-size: .88rem; text-align: center; }
+.save-item.selected-for-overwrite { outline: 2px solid #67e8f9; background: rgba(8,145,178,.18); }
 
 /* Every game dialog stays above the mobile menu and scrolls within the safe area. */
 .modal-transition {
@@ -238,6 +251,7 @@ input { max-width: 100%; }
   #mobileExtras { display: block; position: fixed; inset: 0; z-index: 900; pointer-events: none; }
   #mobileExtrasPanel { display: block; visibility: hidden; position: absolute; top: max(54px,calc(env(safe-area-inset-top) + 46px)); right: max(8px,env(safe-area-inset-right)); width: min(86vw,320px,calc(100vw - max(8px,env(safe-area-inset-left)) - max(8px,env(safe-area-inset-right)))); max-height: calc(var(--mobile-viewport-height) - max(54px,calc(env(safe-area-inset-top) + 46px)) - max(12px,env(safe-area-inset-bottom))); overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 16px; border: 1px solid #3b82f6; border-radius: 16px; background: rgba(15,23,42,.98); box-shadow: 0 18px 50px rgba(0,0,0,.45); opacity: 0; transform: translateY(-8px) scale(.98); transition: opacity .18s ease,transform .18s ease; }
   .mobile-info-only { display: block; }
+  #mobileTutorialBtn { display: block; }
   #mobileControlSettings { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 8px; margin: 12px 0 8px; padding: 10px; border: 1px solid #334155; border-radius: 10px; background: #111c2e; }
   #mobileControlSettings > span { min-width: 0; font-size: .86rem; font-weight: 800; color: #e2e8f0; }
   #mobileControlModeToggle { min-height: 42px; padding: 6px 10px; border-color: #0891b2; background: #164e63; font-size: .78rem; }
@@ -308,6 +322,11 @@ input { max-width: 100%; }
   #mobileExtras, #mobileExtrasPanel { display: contents; }
   .mobile-extra-actions { display: grid; grid-template-columns: 1fr; gap: 8px; width: 100%; }
   .mobile-extra-actions > button { width: 100%; }
+}
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  .tutorial-shortcut-button { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 44px; padding: 7px 10px; border: 1px solid #0e7490; border-radius: 10px; background: linear-gradient(135deg,#164e63,#0e7490); color: #ecfeff; font-weight: 800; box-shadow: 0 5px 14px rgba(8,145,178,.25); }
+  .tutorial-shortcut-button kbd { margin-left: auto; padding: 2px 7px; border: 1px solid rgba(226,232,240,.45); border-bottom-width: 3px; border-radius: 5px; color: #cffafe; font: 800 .75rem ui-monospace,monospace; }
+  #saveSlotStatus { display: block; width: 100%; margin-top: -4px; padding: 7px 9px; border: 1px solid #334155; border-radius: 8px; background: rgba(15,23,42,.85); color: #bae6fd; font-size: .8rem; line-height: 1.35; text-align: center; overflow-wrap: anywhere; }
 }
 @media (min-width: 768px) and (max-width: 1023px) and (orientation: landscape) and (max-height: 600px) {
   body { justify-content: flex-start; }
