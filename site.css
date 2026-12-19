@@ -166,7 +166,9 @@ input { max-width: 100%; }
 #audioActivationOverlay.hidden { display: none; }
 #audioActivationOverlay button { min-height: 48px; margin-top: 16px; background: #0891b2; }
 .hidden { display: none !important; }
-#mobileTopBar, #mobileJoystick { display: none; }
+#mobileTopBar, #mobileJoystick, #mobileDpad { display: none; }
+#mobileJoystick[hidden], #mobileDpad[hidden] { display: none !important; }
+#mobileControlSettings { display: none; }
 .mobile-action-icon { display: none; }
 .desktop-action-icon { display: inline-flex; }
 .mobile-action-label { display: contents; }
@@ -199,8 +201,17 @@ input { max-width: 100%; }
   #sneakIndicator { display: none; }
   #healthBar { min-height: 30px; padding: 2px; gap: 4px; }
   #healthBar .health-icon { font-size: 21px; line-height: 1.2; }
-  #mobileActionDock { display: grid; grid-template-columns: minmax(128px,40%) minmax(0,1fr); align-items: center; gap: .5rem; width: 100%; padding: .45rem; border: 1px solid #263449; border-radius: 16px; background: linear-gradient(135deg,#111c2e,#17253a); box-shadow: 0 10px 24px rgba(0,0,0,.24); }
+  #mobileActionDock { display: grid; grid-template-columns: minmax(124px,42%) minmax(0,1fr); align-items: center; gap: .5rem; width: 100%; padding: .45rem; border: 1px solid #263449; border-radius: 16px; background: linear-gradient(135deg,#111c2e,#17253a); box-shadow: 0 10px 24px rgba(0,0,0,.24); }
   #mobileJoystick { position: relative; display: grid; place-items: center; width: min(100%,38vw,144px); aspect-ratio: 1; margin: auto; color: #dbeafe; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  #mobileJoystick[hidden], #mobileDpad[hidden] { display: none !important; }
+  #mobileDpad { display: grid; grid-template: " . up . " 1fr "left center right" 1fr " . down . " 1fr / 1fr 1fr 1fr; gap: 4px; width: min(100%,38vw,144px); aspect-ratio: 1; margin: auto; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  #mobileDpad button { min-width: 0; min-height: 0; width: 100%; height: 100%; padding: 0; border: 1px solid #60a5fa; border-radius: 12px; background: linear-gradient(145deg,#1e3a5f,#172554); color: #dbeafe; font-size: clamp(1.15rem,6vw,1.8rem); line-height: 1; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  #mobileDpad button:active, #mobileDpad button.active { background: #0891b2; border-color: #67e8f9; box-shadow: 0 0 14px rgba(34,211,238,.4); }
+  #mobileDpad [data-mobile-direction="up"] { grid-area: up; }
+  #mobileDpad [data-mobile-direction="down"] { grid-area: down; }
+  #mobileDpad [data-mobile-direction="left"] { grid-area: left; }
+  #mobileDpad [data-mobile-direction="right"] { grid-area: right; }
+  #mobileDpad .mobile-dpad-center { grid-area: center; display: grid; place-items: center; border: 2px solid rgba(191,219,254,.3); border-radius: 50%; background: rgba(30,64,175,.14); color: rgba(219,234,254,.55); font-size: .7rem; }
   .mobile-joystick-ring { position: absolute; inset: 5%; display: grid; place-items: center; border: 2px solid rgba(191,219,254,.52); border-radius: 50%; background: radial-gradient(circle,rgba(148,163,184,.12) 0 38%,rgba(30,64,175,.08) 39% 67%,rgba(15,23,42,.08) 68% 100%); box-shadow: 0 0 0 8px rgba(96,165,250,.07), inset 0 0 24px rgba(147,197,253,.12), 0 8px 22px rgba(0,0,0,.24); pointer-events: none; }
   .mobile-joystick-ring::before, .mobile-joystick-ring::after { content: ''; position: absolute; border-radius: 50%; pointer-events: none; }
   .mobile-joystick-ring::before { inset: 13%; border: 1px dashed rgba(191,219,254,.22); }
@@ -219,7 +230,7 @@ input { max-width: 100%; }
   #mobileActionStack .mobile-action-label { display: block; max-width: 100%; text-align: center; }
   #mobileActionStack #shieldCooldownText { display: block; font-size: .66rem; }
   #mobileActionStack #sneakBtn { touch-action: none; }
-  #mobileActionStack button:focus-visible, #mobileJoystick:focus-visible { outline: 2px solid #67e8f9; outline-offset: 3px; }
+  #mobileActionStack button:focus-visible, #mobileJoystick:focus-visible, #mobileDpad button:focus-visible, #mobileControlModeToggle:focus-visible { outline: 2px solid #67e8f9; outline-offset: 3px; }
   #sneakBtn.active { box-shadow: 0 0 0 2px #67e8f9, 0 0 18px rgba(34,211,238,.35); }
   #gameActionButtons { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .5rem; width: 100%; }
   #gameActionButtons button, #startBtn { min-width: 0; min-height: 44px; padding: 9px 8px; font-size: .86rem; }
@@ -227,6 +238,10 @@ input { max-width: 100%; }
   #mobileExtras { display: block; position: fixed; inset: 0; z-index: 900; pointer-events: none; }
   #mobileExtrasPanel { display: block; visibility: hidden; position: absolute; top: max(54px,calc(env(safe-area-inset-top) + 46px)); right: max(8px,env(safe-area-inset-right)); width: min(86vw,320px,calc(100vw - max(8px,env(safe-area-inset-left)) - max(8px,env(safe-area-inset-right)))); max-height: calc(var(--mobile-viewport-height) - max(54px,calc(env(safe-area-inset-top) + 46px)) - max(12px,env(safe-area-inset-bottom))); overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 16px; border: 1px solid #3b82f6; border-radius: 16px; background: rgba(15,23,42,.98); box-shadow: 0 18px 50px rgba(0,0,0,.45); opacity: 0; transform: translateY(-8px) scale(.98); transition: opacity .18s ease,transform .18s ease; }
   .mobile-info-only { display: block; }
+  #mobileControlSettings { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 8px; margin: 12px 0 8px; padding: 10px; border: 1px solid #334155; border-radius: 10px; background: #111c2e; }
+  #mobileControlSettings > span { min-width: 0; font-size: .86rem; font-weight: 800; color: #e2e8f0; }
+  #mobileControlModeToggle { min-height: 42px; padding: 6px 10px; border-color: #0891b2; background: #164e63; font-size: .78rem; }
+  #mobileControlHelp { grid-column: 1 / -1; margin: 0; font-size: .76rem; line-height: 1.4; color: #cbd5e1; }
   #mobileExtras.open { pointer-events: none; }
   #mobileExtras.open #mobileExtrasPanel { visibility: visible; opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
   body[data-game-state="PREGAME"] #mobileActionDock, body[data-game-state="PREGAME"] #healthBar, body[data-game-state="PREGAME"] #gameActionButtons { display: none; }
@@ -240,8 +255,8 @@ input { max-width: 100%; }
   #mobileNextLevelModal, .mobile-next-level-modal { display: flex; }
 }
 @media (max-width: 380px) {
-  #mobileActionDock { grid-template-columns: minmax(112px,40%) minmax(0,1fr); gap: .5rem; padding: .45rem; }
-  #mobileJoystick { width: min(100%,38vw,136px); }
+  #mobileActionDock { grid-template-columns: minmax(116px,40%) minmax(0,1fr); gap: .5rem; padding: .45rem; }
+  #mobileJoystick, #mobileDpad { width: min(100%,38vw,136px); }
   #mobileActionStack > button { min-height: 66px; font-size: .68rem; }
   #mobileActionStack .mobile-action-icon svg { width: 27px; height: 27px; }
   #gameActionButtons button, #startBtn { font-size: .78rem; }
@@ -256,7 +271,7 @@ input { max-width: 100%; }
   #timer, #keyIndicator, #shieldIndicator { min-height: 34px; font-size: .75rem; }
   #healthBar { min-height: 28px; padding: 1px; }
   #healthBar .health-icon { font-size: 19px; }
-  #mobileJoystick { width: min(100%,calc(var(--mobile-viewport-height) * .2),112px); }
+  #mobileJoystick, #mobileDpad { width: min(100%,calc(var(--mobile-viewport-height) * .2),112px); }
   #mobileActionStack > button { min-height: 62px; padding: 6px 3px; font-size: .66rem; }
   #mobileActionStack .mobile-action-icon svg { width: 26px; height: 26px; }
   #gameActionButtons button { padding: 7px 6px; }
@@ -313,8 +328,8 @@ input { max-width: 100%; }
   #timer, #keyIndicator, #shieldIndicator { min-height: 34px; padding: 4px; font-size: .75rem; }
   #healthBar { min-height: 28px; padding: 1px; }
   #healthBar .health-icon { font-size: 19px; }
-  #mobileActionDock { grid-template-columns: minmax(112px,38%) minmax(0,1fr); gap: .45rem; padding: .35rem; }
-  #mobileJoystick { width: min(100%,calc(var(--mobile-viewport-height) * .32),128px); }
+  #mobileActionDock { grid-template-columns: minmax(116px,38%) minmax(0,1fr); gap: .45rem; padding: .35rem; }
+  #mobileJoystick, #mobileDpad { width: min(100%,calc(var(--mobile-viewport-height) * .32),128px); }
   #mobileActionStack > button { min-height: 56px; padding: 5px 3px; font-size: .66rem; }
   #mobileActionStack .mobile-action-icon svg { width: 24px; height: 24px; }
   #gameActionButtons button, #startBtn { min-height: 44px; padding: 6px; font-size: .78rem; }
