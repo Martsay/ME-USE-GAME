@@ -82,6 +82,8 @@ input { max-width: 100%; }
 #healthBar { grid-column: 1 / -1; gap: 8px; }
 #healthBar .health-icon { font-size: 30px; }
 #shieldBtn { grid-column: 1 / -1; background: #eab308; color: #111827; }
+#shockwaveBtn { background: #7c3aed; border-color: #a78bfa; }
+#shockwaveBtn:hover:not(:disabled) { background: #6d28d9; }
 .cooldown-text { color: #fef08a; background: #0f172a; border-radius: 4px; padding: 1px 4px; font-weight: 800; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 #shieldBtn:disabled { color: #f8fafc; }
 body[data-game-state="RUNNING"] #startBtn, body[data-game-state="PAUSED"] #startBtn { display: none; }
@@ -278,7 +280,7 @@ body[data-game-state="RUNNING"] #startBtn, body[data-game-state="PAUSED"] #start
   #mobileJoystick.active .mobile-joystick-hint { opacity: 0; }
   #mobileActionStack { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: stretch; gap: .45rem; min-width: 0; }
   #mobileActionStack > button { grid-column: auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-width: 0; min-height: 70px; padding: 7px 4px; font-size: .72rem; line-height: 1.1; overflow-wrap: anywhere; touch-action: manipulation; transform: none; }
-   #mobileActionStack #echoBtn { grid-column: 1 / -1; flex-direction: row; gap: 8px; min-height: 46px; }
+
   #mobileActionStack .mobile-action-icon { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; }
   #mobileActionStack .desktop-action-icon { display: none; }
   #mobileActionStack .mobile-action-label { display: block; max-width: 100%; text-align: center; }
@@ -414,7 +416,8 @@ body[data-game-state="RUNNING"] #startBtn, body[data-game-state="PAUSED"] #start
 #sigilIndicator.runes-complete { border-color: #facc15; background: linear-gradient(120deg,rgba(120,53,15,.82),rgba(30,41,59,.95)); color: #fef3c7; }
 @media (max-width: 767px) and (orientation: portrait) {
   #sigilIndicator { min-width: 0; min-height: 34px; padding: 4px 8px; font-size: clamp(.68rem,2.6vw,.8rem); line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  #mobileActionStack #echoBtn { grid-column: 1 / -1; flex-direction: row; gap: 8px; min-height: 42px; }
+  #shockwaveBtn { background: #7c3aed; border-color: #a78bfa; }
+#shockwaveBtn:hover:not(:disabled) { background: #6d28d9; }
   body[data-rune-objective="true"] #mazePanel { width: min(100%,calc(var(--mobile-viewport-height) * .39),max(112px,calc(var(--mobile-viewport-height) - max(8px,env(safe-area-inset-top)) - max(12px,env(safe-area-inset-bottom)) - 400px)),480px); }
   body[data-rune-objective="true"] #mazeHud { gap: 4px; }
   body[data-rune-objective="true"] #levelCounter { max-width: 42%; }
