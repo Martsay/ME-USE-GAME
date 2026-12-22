@@ -433,3 +433,6 @@ body[data-game-state="RUNNING"] #startBtn, body[data-game-state="PAUSED"] #start
 @media (max-width: 767px) and (orientation: portrait) and (max-height: 700px) {
   body[data-rune-objective="true"] #mazePanel { width: min(100%,calc(var(--mobile-viewport-height) * .36),max(96px,calc(var(--mobile-viewport-height) - max(6px,env(safe-area-inset-top)) - max(8px,env(safe-area-inset-bottom)) - 360px)),480px); }
 }
+
+#frostStatus { position:absolute; top:64px; left:6px; right:6px; z-index:4; width:max-content; max-width:calc(100% - 12px); margin:auto; padding:4px 7px; border:1px solid #67e8f9; border-radius:999px; background:rgba(8,47,73,.94); color:#cffafe; font-size:clamp(.58rem,1.8vw,.72rem); text-align:center; pointer-events:none; }
+#frostStatus[hidden] { display:none; }
