@@ -413,6 +413,13 @@ body[data-game-state="RUNNING"] #startBtn, body[data-game-state="PAUSED"] #start
   #mobileExtrasPanel { top: max(42px,calc(env(safe-area-inset-top) + 38px)); right: max(8px,env(safe-area-inset-right)); width: min(340px,max(240px,38vw),calc(100vw - max(8px,env(safe-area-inset-left)) - max(8px,env(safe-area-inset-right)))); max-height: calc(var(--mobile-viewport-height) - max(42px,calc(env(safe-area-inset-top) + 38px)) - max(6px,env(safe-area-inset-bottom))); padding: 12px; border-radius: 14px; transform: translateY(-8px); }
   #mobileExtras.open #mobileExtrasPanel { transform: translateY(0); }
  }
+#lureStatus { position:absolute; top:38px; left:6px; right:6px; z-index:4; width:max-content; max-width:calc(100% - 12px); margin:auto; padding:4px 7px; border:1px solid #facc15; border-radius:999px; background:rgba(30,27,18,.94); color:#fef08a; font-size:clamp(.58rem,1.8vw,.72rem); text-align:center; pointer-events:none; }
+#lureStatus[hidden] { display:none; }
+#treasureStatus { position:absolute; left:6px; right:6px; bottom:6px; z-index:4; max-width:320px; margin:0 auto; padding:5px 7px; border:1px solid #fbbf24; border-radius:8px; background:rgba(28,25,23,.94); color:#fef3c7; font-size:clamp(.62rem,2vw,.78rem); line-height:1.25; text-align:center; pointer-events:none; }
+#treasureStatus[hidden] { display:none; }
+.treasure-progress-track { display:none; height:4px; margin-top:4px; overflow:hidden; border-radius:4px; background:#713f12; }
+#treasureStatus[data-opening="true"] .treasure-progress-track { display:block; }
+#treasureProgress { width:0; height:100%; background:#fde047; }
 #sigilIndicator.runes-complete { border-color: #facc15; background: linear-gradient(120deg,rgba(120,53,15,.82),rgba(30,41,59,.95)); color: #fef3c7; }
 @media (max-width: 767px) and (orientation: portrait) {
   #sigilIndicator { min-width: 0; min-height: 34px; padding: 4px 8px; font-size: clamp(.68rem,2.6vw,.8rem); line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
