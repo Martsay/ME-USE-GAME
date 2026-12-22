@@ -223,7 +223,7 @@ body[data-game-state="RUNNING"] #startBtn, body[data-game-state="PAUSED"] #start
   #mobileTopBar > span { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
   #mobileTopBar button { flex: 0 0 auto; width: 42px; min-height: 38px; padding: 6px; border: 1px solid #374151; border-radius: 10px; background: #1f2937; color: white; font-size: 1.25rem; line-height: 1; }
   #gameLayout { display: block; flex: 0 0 auto; width: 100%; max-width: 32rem; }
-  #mazePanel { width: min(100%,calc(var(--mobile-viewport-height) * .42),max(112px,calc(var(--mobile-viewport-height) - max(8px,env(safe-area-inset-top)) - max(12px,env(safe-area-inset-bottom)) - 360px)),480px); max-width: none; height: auto; aspect-ratio: 1; margin: 0 auto .55rem; padding: 6px; overflow: visible; border-radius: 14px; }
+  #mazePanel { width: min(100%,calc(var(--mobile-viewport-height) * .42),max(112px,calc(var(--mobile-viewport-height) - max(8px,env(safe-area-inset-top)) - max(12px,env(safe-area-inset-bottom)) - 408px)),480px); max-width: none; height: auto; aspect-ratio: 1; margin: 0 auto .55rem; padding: 6px; overflow: visible; border-radius: 14px; }
   #mazeCanvas { border-radius: 9px; }
   #mazeHud { position: absolute; top: 10px; left: 10px; right: 10px; display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; z-index: 3; pointer-events: none; }
   #levelCounter, #distanceIndicator { position: static !important; display: block; max-width: 48%; padding: 5px 8px; border-radius: 8px; background: rgba(3,7,18,.78); color: white; font-size: .78rem; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -278,6 +278,7 @@ body[data-game-state="RUNNING"] #startBtn, body[data-game-state="PAUSED"] #start
   #mobileJoystick.active .mobile-joystick-hint { opacity: 0; }
   #mobileActionStack { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: stretch; gap: .45rem; min-width: 0; }
   #mobileActionStack > button { grid-column: auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-width: 0; min-height: 70px; padding: 7px 4px; font-size: .72rem; line-height: 1.1; overflow-wrap: anywhere; touch-action: manipulation; transform: none; }
+   #mobileActionStack #echoBtn { grid-column: 1 / -1; flex-direction: row; gap: 8px; min-height: 46px; }
   #mobileActionStack .mobile-action-icon { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; }
   #mobileActionStack .desktop-action-icon { display: none; }
   #mobileActionStack .mobile-action-label { display: block; max-width: 100%; text-align: center; }
@@ -323,7 +324,7 @@ body[data-game-state="RUNNING"] #startBtn, body[data-game-state="PAUSED"] #start
   body.flex { padding-top: max(6px,env(safe-area-inset-top)); padding-bottom: max(8px,env(safe-area-inset-bottom)); }
   #mobileTopBar { min-height: 38px; padding-bottom: 2px; }
   #mobileTopBar button { min-height: 36px; }
-  #mazePanel { width: min(100%,calc(var(--mobile-viewport-height) * .42),max(96px,calc(var(--mobile-viewport-height) - max(6px,env(safe-area-inset-top)) - max(8px,env(safe-area-inset-bottom)) - 314px)),480px); margin-bottom: 8px; }
+  #mazePanel { width: min(100%,calc(var(--mobile-viewport-height) * .42),max(96px,calc(var(--mobile-viewport-height) - max(6px,env(safe-area-inset-top)) - max(8px,env(safe-area-inset-bottom)) - 362px)),480px); margin-bottom: 8px; }
   #gameControls { gap: 6px; }
   #timer, #keyIndicator, #shieldIndicator { min-height: 34px; font-size: .75rem; }
   #healthBar { min-height: 28px; padding: 1px; }
@@ -335,7 +336,7 @@ body[data-game-state="RUNNING"] #startBtn, body[data-game-state="PAUSED"] #start
   #mobileNextLevelModal > div { padding: 18px; }
 }
 @media (max-width: 380px) and (orientation: portrait) and (max-height: 580px) {
-  #mazePanel { width: min(100%,calc(var(--mobile-viewport-height) * .39),max(96px,calc(var(--mobile-viewport-height) - max(6px,env(safe-area-inset-top)) - max(8px,env(safe-area-inset-bottom)) - 314px)),480px); }
+  #mazePanel { width: min(100%,calc(var(--mobile-viewport-height) * .39),max(96px,calc(var(--mobile-viewport-height) - max(6px,env(safe-area-inset-top)) - max(8px,env(safe-area-inset-bottom)) - 362px)),480px); }
 }
 @media (min-width: 768px) and (max-width: 1023px) {
   #mazePanel { margin-bottom: 3.75rem; }
@@ -413,6 +414,7 @@ body[data-game-state="RUNNING"] #startBtn, body[data-game-state="PAUSED"] #start
 #sigilIndicator.runes-complete { border-color: #facc15; background: linear-gradient(120deg,rgba(120,53,15,.82),rgba(30,41,59,.95)); color: #fef3c7; }
 @media (max-width: 767px) and (orientation: portrait) {
   #sigilIndicator { min-width: 0; min-height: 34px; padding: 4px 8px; font-size: clamp(.68rem,2.6vw,.8rem); line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #mobileActionStack #echoBtn { grid-column: 1 / -1; flex-direction: row; gap: 8px; min-height: 42px; }
   body[data-rune-objective="true"] #mazePanel { width: min(100%,calc(var(--mobile-viewport-height) * .39),max(112px,calc(var(--mobile-viewport-height) - max(8px,env(safe-area-inset-top)) - max(12px,env(safe-area-inset-bottom)) - 400px)),480px); }
   body[data-rune-objective="true"] #mazeHud { gap: 4px; }
   body[data-rune-objective="true"] #levelCounter { max-width: 42%; }
