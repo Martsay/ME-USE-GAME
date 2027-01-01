@@ -1543,174 +1543,321 @@
         };
         // Reserved for future original/custom audio. Keep this separate from bundled game audio.
         const customSoundEffects = Object.create(null);
-        let loadedSounds = {}; // Cache for loaded Audio objects
-        const pendingSoundRequests = new Map();
-        const soundLoadPromises = new Map();
-        let backgroundMusic; // To manage the background music
-        let backgroundMusicReady = false;
-        let audioContextInitialized = false; // Set after a gesture, or after a safe no-op fallback
+        // Keep a single unlocked context. Short effects share decoded buffers, but each
+        // playback has its own gain, pitch and stop handle (footsteps and enemies).
+        let audioContext = null;
+        let audioActivated = false;
+        let backgroundMusic = null;
+        const soundBuffers = new Map();
+        const pendingEffects = new Map();
+        const mediaPools = new Map();
+        const localAudio = location.protocol === 'file:';
+        const publishedSounds = 'https://martsay.github.io/ME-USE-GAME/';
 
-        // Audio must never block game startup. iOS Safari can expose neither AudioContext
-        // nor a reliable canplaythrough event, so unlock what is available and let the
-        // normal game continue even when sound is unavailable.
-        function initAudioContext() {
-            if (audioContextInitialized) return true;
-            const AudioContextCtor = window.AudioContext || window.webkitAudioContext;
-            if (AudioContextCtor) {
-                try {
-                    const audioCtx = new AudioContextCtor();
-                    if (audioCtx.state === 'suspended') {
-                        audioCtx.resume().catch(error => console.warn('Audio context resume failed:', error));
-                    }
-                } catch (error) {
-                    console.warn('Audio context could not be created:', error);
-                }
+        const AudioContextCtor = window.AudioContext || window.webkitAudioContext;
+        const useWebAudio = !localAudio && AudioContextCtor && typeof fetch === 'function';
+        const startupSounds = [soundEffects.button_click, soundEffects.next_level, soundEffects.move];
+        const startupRequests = new Map();
+        const blockedEffects = new Map();
+
+        async function fetchSound(src) {
+            const controller = new AbortController();
+            const timeout = setTimeout(() => controller.abort(), 12000);
+            try {
+                const response = await fetch(src, { signal: controller.signal });
+                if (!response.ok) throw new Error('HTTP ' + response.status);
+                return await response.arrayBuffer();
+            } finally {
+                clearTimeout(timeout);
             }
-            audioContextInitialized = true;
-            return true;
         }
 
-        function loadSound(name, src, library = 'game') {
-            if (!src) {
-                console.warn(`No source provided for sound: ${name}. Skipping loading.`);
-                return Promise.resolve(null);
+        function loadSoundBuffer(src) {
+            if (!soundBuffers.has(src)) {
+                const context = audioContext;
+                const download = startupRequests.get(src) || fetchSound(src);
+                startupRequests.delete(src);
+                const request = download.then(bytes => new Promise((resolve, reject) => {
+                    if (!bytes) return resolve(null);
+                    context.decodeAudioData(bytes, resolve, reject);
+                })).then(buffer => {
+                    if (buffer) soundBuffers.set(src, buffer);
+                    else soundBuffers.delete(src);
+                    return buffer;
+                }).catch(error => {
+                    // Allow the next play to retry a failed request or decode.
+                    soundBuffers.delete(src);
+                    console.warn('Could not decode sound, trying media playback:', src, error);
+                    return null;
+                });
+                soundBuffers.set(src, request);
             }
-            const soundKey = `${library}:${name}`;
-            const existing = soundLoadPromises.get(soundKey);
-            if (existing) {
-                existing.start();
-                return existing.promise;
-            }
+            return soundBuffers.get(src);
+        }
 
-            let resolvePromise;
-            const promise = new Promise(resolve => { resolvePromise = resolve; });
-            let audio;
+        function createMedia(src) {
+            if (typeof Audio !== 'function') return null;
             try {
-                audio = new Audio(src);
-                audio.__mazeSoundName = `${library}:${name}`;
+                const audio = new Audio(src);
+                audio.playsInline = true;
+                audio.setAttribute('playsinline', '');
+                return audio;
             } catch (error) {
-                console.warn(`Sound ${name} could not be created:`, error);
-                resolvePromise(null);
-                soundLoadPromises.set(soundKey, { promise, start() {} });
-                return promise;
+                console.warn('Could not create sound:', src, error);
+                return null;
             }
-            audio.preload = 'none';
-            audio.playsInline = true;
-            audio.setAttribute('playsinline', '');
-            audio.setAttribute('webkit-playsinline', '');
-            audio.volume = 0.5;
-            if (name === 'background_music' && library === 'game') {
-                audio.loop = true;
-                backgroundMusic = audio;
-            }
+        }
 
-            let hasResolved = false;
-            let started = false;
-            const markReady = () => {
-                if (hasResolved) return;
-                hasResolved = true;
-                loadedSounds[soundKey] = audio;
-                if (name === 'background_music' && library === 'game') {
-                    backgroundMusicReady = true;
-                    if (audioContextInitialized && gameState === 'RUNNING') playBackgroundMusic();
+        // Start play() inside the input event. Waiting for canplay first can lose
+        // permission on mobile, and cloning a loaded element can re-fetch its file.
+        function playMedia(audio, src, bundled, cancelled, retrySlowStart = true) {
+            const requestedAt = performance.now();
+            const state = gameState;
+            const failed = error => {
+                if (error.name === 'AbortError' || cancelled()) return;
+                // Some local viewers cannot read files under non-ASCII paths. Only
+                // retry bundled files from this game's own site on a local media error.
+                if (localAudio && bundled && audio.src.startsWith('file:') &&
+                    (audio.error || error.name === 'NotSupportedError')) {
+                    const rate = audio.playbackRate;
+                    audio.src = new URL(src, publishedSounds).href;
+                    audio.playbackRate = rate;
+                    playMedia(audio, src, false, cancelled);
+                    return;
                 }
-                const pending = pendingSoundRequests.get(soundKey);
-                if (pending) {
-                    pendingSoundRequests.delete(soundKey);
-                    if (performance.now() - pending.requestedAt <= 5000 && audioContextInitialized) {
-                        playSound(pending.name, pending.volume, pending.loop, pending.library);
-                    }
-                }
-                resolvePromise(audio);
-            };
-            const markError = error => {
-                if (hasResolved) return;
-                hasResolved = true;
-                console.warn(`Error loading sound ${name} from ${src}:`, error?.message || 'unknown error');
-                pendingSoundRequests.delete(soundKey);
-                if (name === 'background_music' && library === 'game') backgroundMusicReady = false;
-                resolvePromise(null);
-            };
-            // loadeddata is sufficient on iOS; waiting for canplaythrough can hang forever.
-            audio.addEventListener('loadeddata', markReady, { once: true });
-            audio.addEventListener('canplay', markReady, { once: true });
-            audio.addEventListener('error', markError, { once: true });
-            const entry = {
-                audio,
-                promise,
-                start() {
-                    if (started || hasResolved) return;
-                    started = true;
-                    audio.preload = 'auto';
-                    try { audio.load(); } catch (error) { markError(error); }
+                if (error.name === 'NotAllowedError' && !audio.loop) {
+                    // Some touch browsers authorize playback on release. Retry only
+                    // the latest short cue while it is still relevant.
+                    blockedEffects.set(src, () => {
+                        if (!cancelled() && gameState === state && performance.now() - requestedAt < 800) {
+                            playMedia(audio, src, bundled, cancelled);
+                        }
+                    });
+                } else {
+                    console.warn('Could not play sound:', src, error);
                 }
             };
-            soundLoadPromises.set(soundKey, entry);
-            entry.start();
-            return promise;
+            try {
+                const playback = audio.play();
+                if (!playback) return;
+                // A slow stream may never raise an error. Retry once if nothing has
+                // loaded, and stop outdated cues instead of playing them much later.
+                let timer;
+                if (audio.readyState < 3 && /^https?:/.test(audio.src)) {
+                    const startTime = audio.currentTime;
+                    timer = setTimeout(() => {
+                        if (cancelled() || audio.paused || audio.currentTime !== startTime) return;
+                        audio.pause();
+                        if (!retrySlowStart || state !== gameState) return;
+                        const rate = audio.playbackRate;
+                        audio.load();
+                        audio.playbackRate = rate;
+                        playMedia(audio, src, bundled, cancelled, false);
+                    }, audio.loop ? 8000 : 2500);
+                }
+                playback.then(() => clearTimeout(timer), error => {
+                    clearTimeout(timer);
+                    failed(error);
+                });
+            } catch (error) { failed(error); }
+        }
+
+        function playMediaEffect(src, volume, loop, bundled) {
+            let pool = mediaPools.get(src);
+            if (!pool) mediaPools.set(src, pool = []);
+            let entry = pool.find(item => item.audio.paused || item.audio.ended || item.audio.error);
+            if (!entry) {
+                if (pool.length >= 4) return null;
+                entry = {};
+                pool.push(entry);
+            }
+            if (!entry.audio || entry.audio.error) {
+                entry.audio = createMedia(src);
+                if (!entry.audio) { pool.splice(pool.indexOf(entry), 1); return null; }
+            }
+            const audio = entry.audio;
+            if (audio.currentTime) audio.currentTime = 0;
+            audio.volume = volume;
+            audio.loop = loop;
+            audio.playbackRate = 1;
+            // An enemy may keep its old handle after this element is reused.
+            const handle = {
+                pause() {
+                    if (entry.handle !== handle) return;
+                    entry.handle = null;
+                    audio.pause();
+                },
+                set playbackRate(rate) { if (entry.handle === handle) audio.playbackRate = rate; }
+            };
+            entry.handle = handle;
+            playMedia(audio, src, bundled, () => entry.handle !== handle || document.hidden);
+            return handle;
+        }
+
+        function playBuffer(context, buffer, volume, loop, rate = 1) {
+            const source = context.createBufferSource();
+            const gain = context.createGain();
+            source.buffer = buffer;
+            source.loop = loop;
+            source.playbackRate.value = rate;
+            gain.gain.value = volume;
+            source.connect(gain);
+            gain.connect(context.destination);
+            source.onended = () => { source.disconnect(); gain.disconnect(); };
+            source.start();
+            return {
+                pause() { source.stop(); },
+                set playbackRate(value) { source.playbackRate.value = value; }
+            };
         }
 
         function playSound(name, volume = 0.5, loop = false, library = 'game') {
-            if (!audioContextInitialized) return null;
-            const soundKey = `${library}:${name}`;
-            if (loadedSounds[soundKey]) {
-                const soundInstance = loadedSounds[soundKey].cloneNode(true);
-                soundInstance.volume = volume;
-                soundInstance.loop = loop;
-                soundInstance.play().catch(() => {});
-                return soundInstance;
+            if (!audioActivated || document.hidden) return null;
+            const bundled = library === 'game';
+            const src = bundled ? soundEffects[name] : customSoundEffects[name];
+            if (!src) return null;
+            const context = audioContext;
+            if (!context || context.state !== 'running') {
+                return playMediaEffect(src, volume, loop, bundled);
             }
-            const src = library === 'custom' ? customSoundEffects[name] : soundEffects[name];
-            if (src) {
-                pendingSoundRequests.set(soundKey, { name, volume, loop, library, requestedAt: performance.now() });
-                while (pendingSoundRequests.size > 24) {
-                    pendingSoundRequests.delete(pendingSoundRequests.keys().next().value);
+
+            const sound = loadSoundBuffer(src);
+            if (!sound.then) return playBuffer(context, sound, volume, loop);
+
+            // While the first download is in flight, only keep the latest step or
+            // trap sound of each kind. Never replay a backlog after a slow load.
+            const requestedAt = performance.now();
+            let voice = null, rate = 1;
+            const handle = {
+                pause() {
+                    if (pendingEffects.get(src) === handle) pendingEffects.delete(src);
+                    voice?.pause();
+                },
+                set playbackRate(value) {
+                    rate = value;
+                    if (voice) voice.playbackRate = value;
                 }
-                loadSound(name, src, library);
-            }
-            return null;
+            };
+            pendingEffects.set(src, handle);
+            const state = gameState;
+            sound.then(buffer => {
+                if (pendingEffects.get(src) !== handle) return;
+                pendingEffects.delete(src);
+                if (document.hidden || state !== gameState) return;
+                const timeLimit = ['move', 'goblin_walk', 'trap_on', 'trap_off'].includes(name) ? 1500 : 5000;
+                if (performance.now() - requestedAt > timeLimit) return;
+                if (buffer && context.state === 'running') {
+                    voice = playBuffer(context, buffer, volume, loop, rate);
+                } else {
+                    voice = playMediaEffect(src, volume, loop, bundled);
+                    if (voice) voice.playbackRate = rate;
+                }
+            });
+            return handle;
         }
 
-        // Future original sounds can be loaded with loadSound(name, path, 'custom')
-        // and played through this wrapper without colliding with bundled game sounds.
         function playCustomSound(name, volume = 0.5, loop = false) {
             return playSound(name, volume, loop, 'custom');
         }
 
         function playBackgroundMusic() {
-            if (!audioContextInitialized) return;
-            if (!backgroundMusic) {
-                loadSound('background_music', soundEffects.background_music, 'game');
-                return;
-            }
-            if (backgroundMusicReady) {
+            if (!audioActivated || document.hidden || gameState !== 'RUNNING') return;
+            const src = soundEffects.background_music;
+            if (!backgroundMusic || backgroundMusic.error) {
+                backgroundMusic = createMedia(src);
+                if (!backgroundMusic) return;
+                backgroundMusic.loop = true;
                 backgroundMusic.volume = 0.3;
-                backgroundMusic.play().catch(() => {});
+            }
+            if (backgroundMusic.paused) {
+                playMedia(backgroundMusic, src, true, () => document.hidden || gameState !== 'RUNNING');
             }
         }
 
         function pauseBackgroundMusic() {
-            if (backgroundMusic) backgroundMusic.pause();
+            backgroundMusic?.pause();
         }
 
-        let audioActivationBound = false;
-        const audioActivationEvents = ['pointerdown', 'touchend', 'keydown'];
         function hideAudioActivationOverlay() {
             elements.audioActivationOverlay.classList.add('hidden');
             elements.audioActivationOverlay.style.display = 'none';
         }
-        function activateAudioFromGesture() {
-            initAudioContext();
-            hideAudioActivationOverlay();
-            if (gameState === 'RUNNING') playBackgroundMusic();
-            if (!audioActivationBound) return;
-            audioActivationEvents.forEach(type => document.removeEventListener(type, activateAudioFromGesture));
-            audioActivationBound = false;
+
+        function resumeAudioContext() {
+            if (audioContext && audioContext.state !== 'running' && audioContext.state !== 'closed') {
+                audioContext.resume()?.catch(error => console.warn('Audio resume failed:', error));
+            }
         }
+
+        function activateAudioFromGesture() {
+            if (document.hidden) return;
+            audioActivated = true;
+            // Local pages cannot reliably fetch file: URLs. Use media elements
+            // directly there, and on browsers without Web Audio.
+            if (useWebAudio) {
+                try {
+                    if (!audioContext || audioContext.state === 'closed') {
+                        audioContext = new AudioContextCtor();
+                        startupSounds.forEach(loadSoundBuffer);
+                    }
+                    resumeAudioContext();
+                } catch (error) {
+                    console.warn('Web Audio unavailable:', error);
+                }
+            }
+            if (blockedEffects.size) {
+                const retries = [...blockedEffects.values()];
+                blockedEffects.clear();
+                retries.forEach(retry => retry());
+            }
+            playBackgroundMusic();
+        }
+
         function bindAudioActivation() {
-            if (audioActivationBound) return;
-            audioActivationEvents.forEach(type => document.addEventListener(type, activateAudioFromGesture, { passive: type !== 'keydown' }));
-            audioActivationBound = true;
+            // Download just the three opening cues while the menu is visible.
+            // Decoding and playback still wait for input, without blocking the UI.
+            if (useWebAudio) {
+                for (const src of startupSounds) {
+                    startupRequests.set(src, fetchSound(src).catch(error => {
+                        startupRequests.delete(src);
+                        console.warn('Sound preload failed:', src, error);
+                        return null;
+                    }));
+                }
+            } else {
+                // Warm the same elements used for playback, even when file: pages
+                // must switch from an unreadable local path to the published copy.
+                for (const src of startupSounds) {
+                    const audio = createMedia(src);
+                    if (!audio) continue;
+                    const entry = { audio };
+                    mediaPools.set(src, [entry]);
+                    if (localAudio) {
+                        audio.addEventListener('error', () => {
+                            if (!entry.handle && audio.src.startsWith('file:')) {
+                                audio.src = new URL(src, publishedSounds).href;
+                            }
+                        }, { once: true });
+                    }
+                    audio.preload = 'auto';
+                }
+            }
+            document.addEventListener('visibilitychange', () => {
+                if (document.hidden) {
+                    pendingEffects.clear();
+                    blockedEffects.clear();
+                    for (const pool of mediaPools.values()) {
+                        for (const entry of pool) entry.handle?.pause();
+                    }
+                } else if (audioActivated) {
+                    resumeAudioContext();
+                }
+            });
+            // Capture before the game handles the input. Touch release, keyboard
+            // and later gestures can recover from a blocked start or interruption.
+            for (const type of ['pointerdown', 'pointerup', 'touchend', 'keydown', 'click']) {
+                window.addEventListener(type, activateAudioFromGesture, { capture: true, passive: true });
+            }
         }
 
         // --- Save/Load Data ---
@@ -7171,9 +7318,6 @@
                 loadGame(completedCheckpoint, true);
                 updateSaveSlotStatus('auto_resume_restored');
             }
-
-            // Sounds are loaded lazily by playSound/playBackgroundMusic after the
-            // first gesture, so opening the page does not decode 21 media files.
         }
         
         globalInit();
