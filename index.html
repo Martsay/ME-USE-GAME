@@ -296,8 +296,8 @@
             font-size: 1.5rem;
             text-align: center;
         }
-        #mobileTopBar, #mobileJoystick, #mobileDpad, #mobileSplitPad, #mobileGesturePad { display: none; }
-        #mobileJoystick[hidden], #mobileDpad[hidden], #mobileSplitPad[hidden], #mobileGesturePad[hidden] { display: none !important; }
+        #mobileTopBar, #mobileJoystick, #mobileDpad, #mobileGesturePad { display: none; }
+        #mobileJoystick[hidden], #mobileDpad[hidden], #mobileGesturePad[hidden] { display: none !important; }
         #mobileControlSettings { display: none; }
         .mobile-action-icon { display: none; }
         .desktop-action-icon { display: inline-flex; }
@@ -513,11 +513,9 @@
         /* The board gets the space left after the HUD and thumb controls. */
         @media (max-width: 767px), (max-width: 1023px) and (hover: none) and (pointer: coarse) and (orientation: landscape) and (max-height: 600px) {
           #mobileJoystick { position: relative; display: grid; place-items: center; width: min(100%,38vw,144px); aspect-ratio: 1; margin: auto; color: #dbeafe; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-          #mobileJoystick[hidden], #mobileDpad[hidden], #mobileSplitPad[hidden], #mobileGesturePad[hidden] { display: none !important; }
+          #mobileJoystick[hidden], #mobileDpad[hidden], #mobileGesturePad[hidden] { display: none !important; }
           #mobileDpad { display: grid; grid-template: " . up . " 1fr "left center right" 1fr " . down . " 1fr / 1fr 1fr 1fr; gap: 5px; width: min(100%,44vw,164px); aspect-ratio: 1; margin: auto; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-           #mobileDpad button, #mobileSplitPad button { min-width: 44px; min-height: 44px; width: 100%; height: 100%; padding: 0; border: 1px solid #60a5fa; border-radius: 12px; background: linear-gradient(145deg,#1e3a5f,#172554); color: #dbeafe; font-size: clamp(1.15rem,6vw,1.8rem); line-height: 1; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-           #mobileDpad button:active, #mobileDpad button.active, #mobileSplitPad button:active, #mobileSplitPad button.active { background: #0891b2; border-color: #67e8f9; box-shadow: 0 0 14px rgba(34,211,238,.4); }
-           #mobileSplitPad { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); grid-template-rows: repeat(2,minmax(0,1fr)); gap: 5px; width: min(100%,44vw,164px); aspect-ratio: 1; margin: auto; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+           #mobileDpad button { min-width: 44px; min-height: 44px; width: 100%; height: 100%; padding: 0; border: 1px solid #60a5fa; border-radius: 12px; background: linear-gradient(145deg,#1e3a5f,#172554); color: #dbeafe; font-size: clamp(1.15rem,6vw,1.8rem); line-height: 1; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
            #mobileGesturePad { position: relative; display: grid; place-items: center; width: min(100%,44vw,164px); aspect-ratio: 1; margin: auto; border: 2px dashed rgba(96,165,250,.72); border-radius: 18px; background: radial-gradient(circle,rgba(30,64,175,.25),rgba(15,23,42,.42)); color: #dbeafe; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
            #mobileGesturePad.active { border-color: #67e8f9; background: radial-gradient(circle,rgba(8,145,178,.42),rgba(15,23,42,.5)); }
            .mobile-gesture-arrow { position: absolute; font-size: 1.25rem; opacity: .72; pointer-events: none; }
@@ -541,6 +539,16 @@
           #mobileJoystick.active { cursor: grabbing; }
           #mobileJoystick.active .mobile-joystick-ring { border-color: rgba(103,232,249,.92); box-shadow: 0 0 0 8px rgba(34,211,238,.1), inset 0 0 24px rgba(103,232,249,.2), 0 8px 22px rgba(0,0,0,.24); }
           #mobileJoystick.active #mobileJoystickKnob { box-shadow: 0 5px 12px rgba(0,0,0,.4), 0 0 22px rgba(34,211,238,.72); }
+          body[data-mobile-control-mode="box"] .mobile-joystick-ring { border-color: #6599b5; background: radial-gradient(circle, #13354b 0 39%, #10253b 40% 69%, #213b54 70%); }
+          body[data-mobile-control-mode="box"] .mobile-joystick-ring::before { inset: 12%; border: 1px dashed #71c8e060; }
+          body[data-mobile-control-mode="box"] .mobile-joystick-ring::after {
+              inset: -3px; width: auto; height: auto; box-shadow: none;
+              background: conic-gradient(#5eead4 var(--box-power,0%), #6599b540 0);
+              -webkit-mask: radial-gradient(closest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));
+              mask: radial-gradient(closest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));
+          }
+          body[data-mobile-control-mode="box"] #mobileJoystickKnob { background: radial-gradient(circle at 35% 30%,#99f6e4,#0d9488 62%,#115e59); }
+          body[data-mobile-control-mode="box"] #mobileActionStack #sneakBtn[hidden] ~ #shieldBtn { grid-column: 1 / -1; }
           .mobile-joystick-hint { position: absolute; bottom: 12%; z-index: 1; max-width: 90%; color: rgba(219,234,254,.66); font-size: .58rem; line-height: 1.2; letter-spacing: .08em; white-space: nowrap; pointer-events: none; transition: opacity .12s ease; }
           #mobileJoystick.active .mobile-joystick-hint { opacity: 0; }
           #mobileActionStack { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: stretch; gap: .45rem; min-width: 0; }
@@ -624,6 +632,9 @@
           #mobileActionStack button .mobile-action-icon svg { stroke-width: 2.2; }
           #mobileActionStack button:enabled:active { transform: scale(.96); }
           #mobileActionStack #sneakBtn.active { background: #0e7490; border-color: #67e8f9; }
+          #mobileActionStack #runBtn { user-select: none; -webkit-user-select: none; }
+          #mobileActionStack #runBtn:enabled { background: #204261; border-color: #5a91bc; color: #e0f2fe; }
+          #mobileActionStack #runBtn.active:enabled { background: #0e7490; border-color: #67e8f9; box-shadow: 0 0 0 2px #67e8f9, 0 0 16px #22d3ee55; }
           #mobileActionStack #echoBtn:enabled { background: #0e7490; border-color: #22d3ee; }
           #mobileActionStack #shockwaveBtn:enabled { background: #6536b5; border-color: #a78bfa; }
           #mobileActionStack #shieldBtn:disabled { color: #c3d2e5; }
@@ -884,12 +895,6 @@
                     <button type="button" data-mobile-direction="right" aria-label="右">▶</button>
                     <button type="button" data-mobile-direction="down" aria-label="下">▼</button>
                 </div>
-                <div id="mobileSplitPad" role="group" aria-label="分區方向鍵" hidden>
-                    <button type="button" data-mobile-direction="up" aria-label="上">▲</button>
-                    <button type="button" data-mobile-direction="left" aria-label="左">◀</button>
-                    <button type="button" data-mobile-direction="down" aria-label="下">▼</button>
-                    <button type="button" data-mobile-direction="right" aria-label="右">▶</button>
-                </div>
                 <div id="mobileGesturePad" role="group" aria-label="滑動控制區" hidden>
                     <span class="mobile-gesture-arrow mobile-gesture-arrow-up" aria-hidden="true">▲</span>
                     <span class="mobile-gesture-arrow mobile-gesture-arrow-left" aria-hidden="true">◀</span>
@@ -902,6 +907,10 @@
                         <span class="mobile-action-icon" aria-hidden="true"><svg viewBox="0 0 32 32" role="img"><circle cx="20" cy="6" r="3"></circle><path d="M17 10l-5 6 8 2 5-4M12 16l-6 7M19 18l-2 8M8 23l-4 4M17 26l4 2"></path></svg></span>
                         <span class="desktop-action-icon" aria-hidden="true">🥷</span>
                         <span class="mobile-action-label lang" data-key="sneak_button">點按切換潛行</span><kbd class="desktop-key-hint" aria-hidden="true">SHIFT</kbd>
+                    </button>
+                    <button id="runBtn" type="button" aria-pressed="false" hidden>
+                        <span class="mobile-action-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="21" cy="5" r="3" fill="currentColor" stroke="none"/><path d="M7 14l5-5 6 1 4 6 6-2M18 10l-5 9 8 3 2 7M13 19l-5 7H3M3 17h4M2 21h3"/></svg></span>
+                        <span class="mobile-action-label">奔跑</span>
                     </button>
                     <button id="shieldBtn" class="w-full bg-yellow-500 hover:bg-yellow-600 disabled:bg-gray-600 disabled:cursor-not-allowed text-gray-900 font-bold py-2.5 px-6 rounded-lg shadow-lg transition-all transform hover:scale-105 focus:outline-none focus:ring-4 focus:ring-yellow-300" aria-keyshortcuts="Space">
                         <span class="mobile-action-icon" aria-hidden="true"><svg viewBox="0 0 32 32" role="img"><path d="M16 3l10 4v7c0 6-4.2 11.4-10 15-5.8-3.6-10-9-10-15V7l10-4z"></path><path d="M11 16l3 3 7-8"></path></svg></span>
@@ -933,12 +942,12 @@
                         <div id="mobileControlSettings">
                             <span class="lang" data-key="control_mode">移動控制</span>
                             <select id="mobileControlModeToggle" aria-label="移動控制方式">
+                                <option value="swipe">滑動控制區</option>
+                                <option value="box">box搖桿</option>
                                 <option value="joystick">方向搖桿</option>
                                 <option value="dpad">方向十字鍵</option>
-                                <option value="split">分區方向鍵</option>
-                                <option value="swipe">滑動控制區</option>
                             </select>
-                            <p id="mobileControlHelp" class="lang" data-key="mobile_control_help">拖動搖桿移動；也可以從右上角選單切換其他手機控制方式。</p>
+                            <p id="mobileControlHelp" class="lang" data-key="control_help_swipe"></p>
                             <button id="switchHands" type="button"></button>
                         </div>
                         <div id="mobileLanguageControls" aria-label="語言">
@@ -1069,9 +1078,9 @@
                 save_game: 'Save Game', load_game: 'Load Game', save_name_title: 'Enter Save Name', confirm_save: 'Confirm Save', cancel: 'Cancel', max_saves_reached: 'Maximum five saves reached.', overwrite_or_delete: 'Choose a save to overwrite, or delete one:', load_game_title: 'Load Game', no_saves_found: 'No saves found.', mobile_next_level_title: 'Save Complete', mobile_next_level_text: 'Your save is ready. Continue to the next level?', level_short: 'Lv', delete_save: 'Delete', delete_save_confirm: 'Are you sure you want to delete this save?', new_save: 'New Save', activate_audio_prompt: 'Tap anywhere to start the game and enable audio', activate_audio_button: 'Tap Here', sneak: 'Sneak', sneak_button: 'Tap to toggle sneak', sneak_help: 'Tap the ninja button to toggle sneak; hold Shift for temporary sneak.', save_error: 'Could not save. Check available browser storage.', invalid_save: 'This save is damaged or incompatible and cannot be loaded.', overwrite_save_confirm: 'Overwrite this save?'
             }
         };
-        Object.assign(translations['zh-CN'], { control_mode: '移动控制', control_use_dpad: '方向十字键', control_use_joystick: '方向摇杆', mobile_control_help: '拖动摇杆移动；也可以从右上角菜单切换其他手机控制方式。', control_mode_joystick: '方向摇杆', control_mode_dpad: '方向十字键', control_mode_split: '分区方向键', control_mode_swipe: '滑动控制区', control_help_joystick: '拖动摇杆移动，松手后完成当前格就停止。', control_help_dpad: '按住十字键连续移动，松手后停止。', control_help_split: '使用四个分区大按钮移动，适合横屏和单手操作。', control_help_swipe: '在控制区向上、下、左、右滑动来移动，松手停止。', direction_up: '上', direction_down: '下', direction_left: '左', direction_right: '右', control_joystick: '方向摇杆', control_dpad: '方向十字键' });
-        Object.assign(translations['zh-TW'], { control_mode: '移動控制', control_use_dpad: '方向十字鍵', control_use_joystick: '方向搖桿', mobile_control_help: '拖動搖桿移動；也可以從右上角選單切換其他手機控制方式。', control_mode_joystick: '方向搖桿', control_mode_dpad: '方向十字鍵', control_mode_split: '分區方向鍵', control_mode_swipe: '滑動控制區', control_help_joystick: '拖動搖桿移動，放開後完成目前格就停止。', control_help_dpad: '按住十字鍵連續移動，放開後停止。', control_help_split: '使用四個分區大按鈕移動，適合橫向和單手操作。', control_help_swipe: '在控制區向上、下、左、右滑動來移動，放開停止。', direction_up: '上', direction_down: '下', direction_left: '左', direction_right: '右', control_joystick: '方向搖桿', control_dpad: '方向十字鍵' });
-        Object.assign(translations.en, { control_mode: 'Movement controls', control_use_dpad: 'Directional pad', control_use_joystick: 'Directional joystick', mobile_control_help: 'Drag the joystick to move, or switch to another phone control from the upper-right menu.', control_mode_joystick: 'Directional joystick', control_mode_dpad: 'Directional pad', control_mode_split: 'Split direction buttons', control_mode_swipe: 'Swipe control pad', control_help_joystick: 'Drag the joystick to move; release after the current cell finishes.', control_help_dpad: 'Hold a D-pad direction to keep moving, then release to stop.', control_help_split: 'Use four large separated buttons; useful in landscape and for one-handed play.', control_help_swipe: 'Swipe up, down, left, or right in the pad to move, then release to stop.', direction_up: 'Up', direction_down: 'Down', direction_left: 'Left', direction_right: 'Right', control_joystick: 'Directional joystick', control_dpad: 'Directional pad' });
+        Object.assign(translations['zh-CN'], { control_mode: '移动控制', control_use_dpad: '方向十字键', control_use_joystick: '方向摇杆', control_mode_joystick: '方向摇杆', control_mode_dpad: '方向十字键', control_mode_box: 'box摇杆', control_mode_swipe: '滑动控制区', control_help_joystick: '拖动摇杆慢走，按住「奔跑」加速，松开摇杆停下。', control_help_dpad: '按住方向键慢走，同时按住「奔跑」加速。', control_help_box: '轻推慢走，推远加速。松手停下，无需奔跑键。', control_help_swipe: '滑动后按住慢走，按住「奔跑」加速。', direction_up: '上', direction_down: '下', direction_left: '左', direction_right: '右', control_joystick: '方向摇杆', control_dpad: '方向十字键' });
+        Object.assign(translations['zh-TW'], { control_mode: '移動控制', control_use_dpad: '方向十字鍵', control_use_joystick: '方向搖桿', control_mode_joystick: '方向搖桿', control_mode_dpad: '方向十字鍵', control_mode_box: 'box搖桿', control_mode_swipe: '滑動控制區', control_help_joystick: '拖動搖桿慢走，按住「奔跑」加速，放開搖桿停下。', control_help_dpad: '按住方向鍵慢走，同時按住「奔跑」加速。', control_help_box: '輕推慢走，推遠加速。放開停下，無需奔跑鍵。', control_help_swipe: '滑動後按住慢走，按住「奔跑」加速。', direction_up: '上', direction_down: '下', direction_left: '左', direction_right: '右', control_joystick: '方向搖桿', control_dpad: '方向十字鍵' });
+        Object.assign(translations.en, { control_mode: 'Movement controls', control_use_dpad: 'Directional pad', control_use_joystick: 'Directional joystick', control_mode_joystick: 'Directional joystick', control_mode_dpad: 'Directional pad', control_mode_box: 'box joystick', control_mode_swipe: 'Swipe control pad', control_help_joystick: 'Drag to walk. Hold Run to speed up. Release the stick to stop.', control_help_dpad: 'Hold a direction to walk. Hold Run at the same time to speed up.', control_help_box: 'Push gently to walk, farther to run. Release to stop.', control_help_swipe: 'Swipe and hold to walk. Hold Run to speed up. Lift your finger to stop.', direction_up: 'Up', direction_down: 'Down', direction_left: 'Left', direction_right: 'Right', control_joystick: 'Directional joystick', control_dpad: 'Directional pad' });
         Object.assign(translations['zh-CN'], { auto_resume_label: '通关后自动保存，重开时恢复', auto_resume_help: '只保存已通关关卡；重开页面后恢复这个通关画面，进行中或死亡时不会保存进度。', auto_resume_restored: '已恢复通关画面', save_after_win: '请先通关本关，通关后才能保存。' });
         Object.assign(translations['zh-TW'], { auto_resume_label: '通關後自動儲存，重開時恢復', auto_resume_help: '只儲存已通關關卡；重開頁面後恢復這個通關畫面，進行中或死亡時不會儲存進度。', auto_resume_restored: '已恢復通關畫面', save_after_win: '請先通關本關，通關後才能儲存。' });
         Object.assign(translations.en, { auto_resume_label: 'Save wins automatically and restore on reopen', auto_resume_help: 'Only completed levels are saved. Reopening restores the win screen; unfinished play and deaths are never saved.', auto_resume_restored: 'Win screen restored', save_after_win: 'Finish this level first. Saving is available after a win.' });
@@ -1110,7 +1119,7 @@
                     '通常先找到钥匙，再走到出口；符文圣所每五关出现一次，必须先拿钥匙并收集全部三枚符文，出口才会打开。红色爱心显示生命，蓝色护甲心可以挡下一次致命伤害；受伤或流血时尽快寻找补给。',
                     '你是戴白色兜帽的小幽灵。红色哥布林会巡逻，戴金冠的是猎手。橙色角兽会冲锋，蓝色蝙蝠会循声追踪，紫色哨兵会沿箭头方向攻击。地刺升起时避开红色尖刺。拿到钥匙后敌人会更警觉。',
                     '🛡️ 拾取护盾或打开宝箱可以增加库存。前两件补给各解锁一格充能，斜纹代表尚未解锁。青色进度条每 5 秒充满一格，变成金色后就能用。库存用完时进度保留，补给后继续。每次消耗一件库存和一格充能，护盾最多持续 10 秒，生效和破裂期间不能重复使用。',
-                    '🥷 潜行会让脚步声更轻，但移动速度变慢；普通关卡更难被听见，极限难度下敌人的听觉仍会发现靠近的脚步。',
+                    { desktop: '🥷 潜行会让脚步声更轻，但移动速度变慢；普通关卡更难被听见，极限难度下敌人的听觉仍会发现靠近的脚步。', phone: '👣 慢走时脚步很轻，不容易被敌人听见。奔跑时脚步声更响。极限难度下，即使慢走也要和敌人保持距离。' },
                     '每五关轮换一种布局：古堡回廊更曲折，裂隙关卡放置成对传送门，压力板阵增加可切换门，地刺工坊增加周期地刺，第五关符文圣所要求收集三枚符文后才能开门。发光压力板附近的橙色虚线门会关闭，青色虚线门会打开；踩板可改变路线并迫使怪物绕行，每组门仍保留安全可达路线。进入成对传送门会到达另一端，守卫不会使用传送门。'
                 ]},
                 { title: '电脑键位', items: [
@@ -1122,9 +1131,10 @@
                     '<kbd>L</kbd> 或电脑端常驻的「玩法教程」按钮：打开/关闭本教程。快捷键仅在桌面键盘模式下生效；输入框内打字不会触发。'
                 ]},
                 { title: '手机触控操作', items: [
-                    '按住并拖动摇杆连续移动，松手后走完当前格就停。菜单里可以切换十字键、分区键或滑动区，也可以把方向区换到另一侧。',
+                    { desktop: '按住并拖动摇杆连续移动，松手后走完当前格就停。菜单里可以切换十字键、分区键或滑动区，也可以把方向区换到另一侧。', phone: '默认在滑动控制区朝想走的方向滑动并按住，松手走完当前格就停。菜单里可以切换摇杆或十字键，也能对调左右手。' },
                     '轻点地图上、下、左、右区域走一格，长按连续走。在地图任意位置滑动，角色会沿滑动方向走。',
-                    '移动时可用另一只手点技能。回声能短暂显示路线，潜行可以减少脚步声。',
+                    { desktop: '移动时可用另一只手点技能。回声能短暂显示路线，潜行可以减少脚步声。', phone: '平时慢走，按住「奔跑」加速，松开就恢复慢走。选用「box摇杆」时，轻推慢走，推得越远跑得越快，不再显示奔跑键。' },
+                    { phone: '点「回声」可短暂显示路线，冷却 12 秒。「震荡波」能震晕通道内四格以内的敌人并打断蓄力，冷却 14 秒，无法穿墙。' },
                     '点顶部暂停键休息。打开菜单会自动暂停，里面可以读档、换视图、重置或查看教程。'
                 ]}
             ]},
@@ -1133,7 +1143,7 @@
                     '通常先找到鑰匙，再走到出口；符文聖所每五關出現一次，必須先拿鑰匙並收集全部三枚符文，出口才會打開。紅色愛心顯示生命，藍色護甲心可以擋下一次致命傷害；受傷或流血時盡快尋找補給。',
                     '你是戴白色兜帽的小幽靈。紅色哥布林會巡邏，戴金冠的是獵手。橙色角獸會衝鋒，藍色蝙蝠會循聲追蹤，紫色哨兵會沿箭頭方向攻擊。地刺升起時避開紅色尖刺。拿到鑰匙後敵人會更警覺。',
                     '🛡️ 拾取護盾或打開寶箱可以增加庫存。前兩件補給各解鎖一格充能，斜紋代表尚未解鎖。青色進度條每 5 秒充滿一格，變成金色後就能用。庫存用完時進度保留，補給後繼續。每次消耗一件庫存和一格充能，護盾最多持續 10 秒，生效和破裂期間不能重複使用。',
-                    '🥷 潛行會讓腳步聲更輕，但移動速度變慢；普通關卡更難被聽見，極限難度下敵人的聽覺仍會發現靠近的腳步。',
+                    { desktop: '🥷 潛行會讓腳步聲更輕，但移動速度變慢；普通關卡更難被聽見，極限難度下敵人的聽覺仍會發現靠近的腳步。', phone: '👣 慢走時腳步很輕，不容易被敵人聽見。奔跑時腳步聲更響。極限難度下，即使慢走也要和敵人保持距離。' },
                     '每五關輪換一種佈局：古堡迴廊更曲折，裂隙關卡放置成對傳送門，壓力板陣增加可切換門，地刺工坊增加週期地刺，第五關符文聖所要求收集三枚符文後才能開門。發光壓力板附近的橘色虛線門會關閉，青色虛線門會打開；踩板可改變路線並迫使怪物繞行，每組門仍保留安全可達路線。進入成對傳送門會到達另一端，守衛不會使用傳送門。'
                 ]},
                 { title: '電腦按鍵', items: [
@@ -1145,9 +1155,10 @@
                     '<kbd>L</kbd> 或電腦端常駐的「玩法教學」按鈕：開啟/關閉本教學。快捷鍵只在桌面鍵盤模式生效；輸入框內打字不會觸發。'
                 ]},
                 { title: '手機觸控操作', items: [
-                    '按住並拖動搖桿連續移動，放開後走完目前格就停。選單裡可以切換十字鍵、分區鍵或滑動區，也可以把方向區換到另一側。',
+                    { desktop: '按住並拖動搖桿連續移動，放開後走完目前格就停。選單裡可以切換十字鍵、分區鍵或滑動區，也可以把方向區換到另一側。', phone: '預設在滑動控制區朝想走的方向滑動並按住，放開走完目前格就停。選單裡可以切換搖桿或十字鍵，也能對調左右手。' },
                     '輕點地圖上、下、左、右區域走一格，長按連續走。在地圖任意位置滑動，角色會沿滑動方向走。',
-                    '移動時可用另一隻手點技能。回聲能短暫顯示路線，潛行可以減少腳步聲。',
+                    { desktop: '移動時可用另一隻手點技能。回聲能短暫顯示路線，潛行可以減少腳步聲。', phone: '平時慢走，按住「奔跑」加速，放開就恢復慢走。選用「box搖桿」時，輕推慢走，推得越遠跑得越快，不再顯示奔跑鍵。' },
+                    { phone: '點「回聲」可短暫顯示路線，冷卻 12 秒。「震盪波」能震暈通道內四格以內的敵人並打斷蓄力，冷卻 14 秒，無法穿牆。' },
                     '點頂部暫停鍵休息。開啟選單會自動暫停，裡面可以讀檔、切換視圖、重置或查看教學。'
                 ]}
             ]},
@@ -1156,7 +1167,7 @@
                     'Find the key, then reach the exit. Every fifth level is a Rune Sanctum: take the key and collect all three runes before the exit opens. Red hearts show health; the blue armor heart absorbs one otherwise fatal hit. Look for supplies if you are injured or bleeding.',
                     'You are the ghost in the white hood. Red goblins patrol, and crowned hunters pursue you. Orange rams charge, blue bats follow sound, and violet sentries attack in the direction of the arrow. Avoid red spikes when they rise. Enemies become more alert after you take the key.',
                     '🛡️ Pick up shields or open chests to build your stock. Your first two supplies each unlock one striped segment. Cyan shows progress. One segment turns gold every five seconds while you have stock. Progress pauses when you run out and resumes with your next pickup. Each use spends one shield and one gold segment. Protection lasts up to ten seconds. Wait for the break effect to end before using another shield.',
-                    '🥷 Sneaking makes footsteps quieter but slows movement. It greatly reduces hearing detection on normal levels; enemies can still hear nearby steps on the extreme tier.',
+                    { desktop: '🥷 Sneaking makes footsteps quieter but slows movement. It greatly reduces hearing detection on normal levels; enemies can still hear nearby steps on the extreme tier.', phone: '👣 Walking keeps your footsteps quiet. Running is louder. On extreme levels, nearby enemies can still hear you walk.' },
                     'Five layouts cycle: Vault levels have longer corridors, Rift levels place paired portals, Switchyard levels add more gates, Spikeworks levels add cycling spike traps, and every fifth level is a Rune Sanctum where you must collect three runes before the exit opens. Orange dashed gates close and cyan dashed gates open when you step on a nearby pressure plate; each gate group keeps a safe route open. Enter a portal to emerge at its paired end; guards cannot use portals.'
                 ]},
                 { title: 'Desktop keys', items: [
@@ -1168,9 +1179,10 @@
                     '<kbd>L</kbd> or the always-visible desktop tutorial button: open/close this guide. Shortcuts work with the desktop keyboard and are ignored while typing in a text field.'
                 ]},
                 { title: 'Mobile touch controls', items: [
-                    'Drag the joystick to walk. Release to stop after the current tile. The menu lets you switch sides or choose a D-pad, separate buttons or a swipe pad.',
+                    { desktop: 'Drag the joystick to walk. Release to stop after the current tile. The menu lets you switch sides or choose a D-pad, separate buttons or a swipe pad.', phone: 'Swipe and hold on the control pad to walk. Lift your finger to stop after the current tile. Use the menu to switch hands or choose a joystick or D-pad.' },
                     'Tap the top, bottom, left or right of the maze to step once. Hold to keep walking, or swipe anywhere on the maze to move in that direction.',
-                    'Use your other thumb for skills as you move. Echo briefly reveals the route. Sneak makes your steps quieter.',
+                    { desktop: 'Use your other thumb for skills as you move. Echo briefly reveals the route. Sneak makes your steps quieter.', phone: 'Hold Run to speed up and release to walk again. With the box joystick, push gently to walk and farther to run. The Run button disappears.' },
+                    { phone: 'Echo reveals your route and recharges in 12 seconds. Shock stuns enemies within four tiles along open passages and interrupts their attacks. It recharges in 14 seconds.' },
                     'Tap Pause to take a break. Opening the menu pauses play while you load a save, switch views, reset or read this guide.'
                 ]}
             ]}
@@ -1187,19 +1199,22 @@
         TUTORIAL_COPY['zh-CN'].sections[0].items.push('👣 探索足迹只标记已经走过的格子，不会揭示未探索路线。按 M 或点击足迹按钮切换显示；手机按钮在右上角菜单中。显示偏好会记住，新关卡清空足迹，已通关存档保留探索记录。');
         TUTORIAL_COPY['zh-TW'].sections[0].items.push('👣 探索足跡只標記已經走過的格子，不會揭示未探索路線。按 M 或點擊足跡按鈕切換顯示；手機按鈕在右上角選單中。顯示偏好會記住，新關卡清空足跡，已通關存檔保留探索紀錄。');
         TUTORIAL_COPY.en.sections[0].items.push('👣 Footprints mark only visited cells, never unexplored routes. Press M or use the footprints button (in the top-right mobile menu) to hide/show them. Visibility is remembered on this device. New levels clear the trail; completed saves preserve it.');
-        TUTORIAL_COPY['zh-CN'].sections[0].items.push('🌬️ 风之晶石：每关一枚可选拾取物，捡起后疾行 5 秒（每格约 70 毫秒）；潜行时仍较慢（约 140 毫秒）。加速不会穿墙，暂停期间剩余时间冻结。');
-        TUTORIAL_COPY['zh-TW'].sections[0].items.push('🌬️ 風之晶石：每關一枚可選拾取物，撿起後疾行 5 秒（每格約 70 毫秒）；潛行時仍較慢（約 140 毫秒）。加速不會穿牆，暫停期間剩餘時間凍結。');
-        TUTORIAL_COPY.en.sections[0].items.push('🌬️ Wind Shard: one optional pickup per level grants a five-second sprint (about 70 ms per tile). Sneaking remains slower (about 140 ms per tile). It never passes through walls, and the timer freezes while paused.');
+        TUTORIAL_COPY['zh-CN'].sections[0].items.push({ desktop: '🌬️ 风之晶石：每关一枚可选拾取物，捡起后疾行 5 秒（每格约 70 毫秒）；潜行时仍较慢（约 140 毫秒）。加速不会穿墙，暂停期间剩余时间冻结。', phone: '🌬️ 风之晶石能加速 5 秒。慢走时每格约 140 毫秒，全速奔跑时约 70 毫秒。暂停时不会消耗加速时间。' });
+        TUTORIAL_COPY['zh-TW'].sections[0].items.push({ desktop: '🌬️ 風之晶石：每關一枚可選拾取物，撿起後疾行 5 秒（每格約 70 毫秒）；潛行時仍較慢（約 140 毫秒）。加速不會穿牆，暫停期間剩餘時間凍結。', phone: '🌬️ 風之晶石能加速 5 秒。慢走時每格約 140 毫秒，全速奔跑時約 70 毫秒。暫停時不會消耗加速時間。' });
+        TUTORIAL_COPY.en.sections[0].items.push({ desktop: '🌬️ Wind Shard: one optional pickup per level grants a five-second sprint (about 70 ms per tile). Sneaking remains slower (about 140 ms per tile). It never passes through walls, and the timer freezes while paused.', phone: '🌬️ Wind Shards speed you up for 5 seconds. Walking takes about 140 ms per tile and running at full speed takes 70 ms. Pausing freezes the timer.' });
         Object.assign(translations['zh-CN'], {
             touch_tip: '拖动摇杆或在地图上滑动。迷路时，点「回声」查看路线。', settings: '游戏设置', move_left: '方向区在左 · 点此换到右侧', move_right: '方向区在右 · 点此换到左侧',
+            run: '奔跑', hold_run: '按住奔跑，松开慢走',
             pause_short: '暂停', resume_short: '继续', reset_confirm: '要回到开始画面吗？本局进度将丢失，手动存档会保留。', skills: ['潜行','护盾','震荡波','回声'], swipe_hint: '滑动移动', no_target_short: '无目标'
         });
         Object.assign(translations['zh-TW'], {
             touch_tip: '拖動搖桿或在地圖上滑動。迷路時，點「回聲」查看路線。', settings: '遊戲設定', move_left: '方向區在左 · 點此換到右側', move_right: '方向區在右 · 點此換到左側',
+            run: '奔跑', hold_run: '按住奔跑，放開慢走',
             pause_short: '暫停', resume_short: '繼續', reset_confirm: '要回到開始畫面嗎？本局進度將遺失，手動存檔會保留。', skills: ['潛行','護盾','震盪波','回聲'], swipe_hint: '滑動移動', no_target_short: '無目標'
         });
         Object.assign(translations.en, {
             touch_tip: 'Drag the joystick or swipe on the maze. Tap Echo to see the route.', settings: 'Game settings', move_left: 'Move on left · Switch to right', move_right: 'Move on right · Switch to left',
+            run: 'Run', hold_run: 'Hold to run, release to walk',
             pause_short: 'Pause', resume_short: 'Resume', reset_confirm: 'Return to the start screen? This run will be lost. Manual saves will be kept.', skills: ['Sneak','Shield','Shock','Echo'], swipe_hint: 'Swipe here', no_target_short: 'No target'
         });
         let currentLang = 'zh-TW';
@@ -1237,13 +1252,14 @@
             treasureProgress: document.getElementById('treasureProgress'),
             sneakIndicator: document.getElementById('sneakIndicator'),
             sneakBtn: document.getElementById('sneakBtn'),
+            runBtn: document.getElementById('runBtn'),
             footprintsBtn: document.getElementById('footprintsBtn'),
             footprintsButtonText: document.getElementById('footprintsButtonText'),
             levelCounter: document.getElementById('levelCounter'), distanceIndicator: document.getElementById('distanceIndicator'), timer: document.getElementById('timer'), keyIndicator: document.getElementById('keyIndicator'), shieldIndicator: document.getElementById('shieldIndicator'), shieldCount: document.getElementById('shieldCount'), shieldChargeCount: document.getElementById('shieldChargeCount'), shieldBtn: document.getElementById('shieldBtn'), shieldCooldownText: document.getElementById('shieldCooldownText'), echoBtn: document.getElementById('echoBtn'), echoCooldownText: document.getElementById('echoCooldownText'), shockwaveBtn: document.getElementById('shockwaveBtn'), shockwaveCooldownText: document.getElementById('shockwaveCooldownText'), startBtn: document.getElementById('startBtn'), pauseBtn: document.getElementById('pauseBtn'), resetBtn: document.getElementById('resetBtn'), winModal: document.getElementById('winModal'), gameOverModal: document.getElementById('gameOverModal'), winTime: document.getElementById('winTime').querySelector('span:last-child'), loseReason: document.getElementById('loseReason'), playAgainBtns: document.querySelectorAll('.playAgainBtn'), langBtns: document.querySelectorAll('.lang-btn'), title: document.getElementById('title'), subtitle: document.getElementById('subtitle'),
             healthBar: document.getElementById('healthBar'), heartIcons: [document.getElementById('heart1'), document.getElementById('heart2'), document.getElementById('heart3')],
             mobileExtras: document.getElementById('mobileExtras'), mobileExtrasToggle: document.getElementById('mobileExtrasToggle'), mobileExtrasPanel: document.getElementById('mobileExtrasPanel'),
             mobileJoystick: document.getElementById('mobileJoystick'), mobileJoystickRing: document.querySelector('#mobileJoystick .mobile-joystick-ring'), mobileJoystickKnob: document.getElementById('mobileJoystickKnob'),
-            mobileDpad: document.getElementById('mobileDpad'), mobileDpadButtons: document.querySelectorAll('#mobileDpad [data-mobile-direction]'), mobileSplitPad: document.getElementById('mobileSplitPad'), mobileSplitButtons: document.querySelectorAll('#mobileSplitPad [data-mobile-direction]'), mobileGesturePad: document.getElementById('mobileGesturePad'), mobileControlModeToggle: document.getElementById('mobileControlModeToggle'), mobileControlHelp: document.getElementById('mobileControlHelp'),
+            mobileDpad: document.getElementById('mobileDpad'), mobileDpadButtons: document.querySelectorAll('#mobileDpad [data-mobile-direction]'), mobileGesturePad: document.getElementById('mobileGesturePad'), mobileControlModeToggle: document.getElementById('mobileControlModeToggle'), mobileControlHelp: document.getElementById('mobileControlHelp'),
             mobileNextLevelModal: document.getElementById('mobileNextLevelModal'), mobileNextLevelBtn: document.getElementById('mobileNextLevelBtn'),
             toggleViewBtn: document.getElementById('toggleViewBtn'),
             // New Save/Load Elements
@@ -1269,6 +1285,9 @@
             activateAudioBtn: document.getElementById('activateAudioBtn')
         };
         const mobileLayoutMedia = window.matchMedia('(max-width: 767px), (max-width: 1023px) and (hover: none) and (pointer: coarse) and (orientation: landscape) and (max-height: 600px)');
+        // A narrow desktop window still uses the original keyboard and sneak controls.
+        const touchPointerMedia = window.matchMedia('(pointer: coarse)');
+        const usesPhoneControls = () => mobileLayoutMedia.matches && touchPointerMedia.matches;
         const gameModals = [elements.winModal, elements.gameOverModal, elements.saveNameModal, elements.loadGameModal, elements.mobileNextLevelModal, elements.tutorialModal];
         gameModals.forEach(modal => modal.setAttribute('aria-hidden', 'true'));
         if (mobileLayoutMedia.matches) elements.mobileExtrasPanel.setAttribute('aria-hidden', 'true');
@@ -1451,12 +1470,13 @@
         let bloodTrails = []; 
         let keysPressed = {}; // Effective movement state shared by keyboard and touch controls
         const keyboardDirections = Object.create(null);
-        const joystickInput = { pointerId: null, direction: null, geometry: null };
+        const joystickInput = { pointerId: null, direction: null, geometry: null, power: 0 };
         const mobilePointerDirections = new Map();
         const mobilePointerStartedStep = new Set();
         let mobileDirectionIntent = null;
-        const MOBILE_CONTROL_MODES = ['joystick', 'dpad', 'split', 'swipe'];
-        let mobileControlMode = 'joystick';
+        const MOBILE_CONTROL_MODES = ['swipe', 'box', 'joystick', 'dpad'];
+        let mobileControlMode = touchPointerMedia.matches ? 'swipe' : 'joystick';
+        let runPointerId = null;
         const canvasDirectionInput = { pointerId: null, direction: null, startX: 0, startY: 0, startDirection: null, moved: false, holdTimer: 0, holdStarted: false };
         const gestureInput = { pointerId: null, direction: null, startX: 0, startY: 0, moved: false };
         let sneakToggleEnabled = false;
@@ -2050,8 +2070,7 @@
             
             // Player state: reset key, shield count, invincibility, and NEW bleeding/respawn states for new level
             player.hasKey = false;
-            player.isSneaking = false;
-            updateSneakIndicator();
+            updateSneakState();
             initShieldCharges(0);
             player.isShieldActive = false;
             player.isShieldBreaking = false;
@@ -2159,6 +2178,7 @@
             document.body.dataset.gameState = gameState;
             const isPlaying = gameState === 'RUNNING' || gameState === 'PAUSED';
             elements.sneakBtn.disabled = gameState !== 'RUNNING';
+            elements.runBtn.disabled = gameState !== 'RUNNING';
             elements.startBtn.disabled = gameState === 'RUNNING' || gameState === 'PAUSED';
             elements.pauseBtn.disabled = !isPlaying;
             elements.resetBtn.disabled = gameState === 'PREGAME';
@@ -2367,9 +2387,12 @@
         function renderTutorialContent() {
             const copy = TUTORIAL_COPY[currentLang] || TUTORIAL_COPY['zh-TW'];
             elements.tutorialTitle.textContent = copy.title;
-            const sections = mobileLayoutMedia.matches ? [copy.sections[copy.sections.length - 1], ...copy.sections.slice(0, -1)] : copy.sections;
+            const phone = usesPhoneControls();
+            const [mechanics, keyboard, touch] = copy.sections;
+            const sections = phone ? [touch, mechanics] : mobileLayoutMedia.matches ? [touch, mechanics, keyboard] : copy.sections;
+            const guideText = item => typeof item === 'string' ? item : phone ? item.phone : item.desktop;
             elements.tutorialContent.innerHTML = sections.map(section =>
-                `<section class="tutorial-section"><h3>${section.title}</h3><ul>${section.items.map(item => `<li>${item}</li>`).join('')}</ul></section>`
+                `<section class="tutorial-section"><h3>${section.title}</h3><ul>${section.items.map(guideText).filter(Boolean).map(item => `<li>${item}</li>`).join('')}</ul></section>`
             ).join('');
             elements.tutorialCloseBtn.textContent = translations[currentLang].tutorial_close;
 
@@ -2609,6 +2632,25 @@
             updateSneakState();
             playSound('button_click');
         });
+        // This touch has its own owner so lifting the movement thumb never releases Run.
+        function releaseRunPointer(event) {
+            if (runPointerId === null || (event && event.pointerId !== runPointerId)) return;
+            const id = runPointerId;
+            runPointerId = null;
+            if (elements.runBtn.hasPointerCapture(id)) elements.runBtn.releasePointerCapture(id);
+            updateSneakState();
+        }
+        elements.runBtn.addEventListener('pointerdown', event => {
+            if (!usesPhoneControls() || pilot.active || mobileControlMode === 'box' || runPointerId !== null ||
+                gameState !== 'RUNNING' || hasActiveModal() || event.button !== 0) return;
+            event.preventDefault();
+            runPointerId = event.pointerId;
+            try { elements.runBtn.setPointerCapture(runPointerId); } catch { /* Window listeners cover uncaptured touches. */ }
+            updateSneakState();
+        });
+        elements.runBtn.addEventListener('lostpointercapture', releaseRunPointer);
+        window.addEventListener('pointerup', releaseRunPointer);
+        window.addEventListener('pointercancel', releaseRunPointer);
         elements.mobileNextLevelBtn.addEventListener('click', () => {
             if (gameState !== 'WIN' || elements.mobileNextLevelModal.classList.contains('opacity-0')) return;
             hideModal(elements.mobileNextLevelModal);
@@ -2920,17 +2962,24 @@
             return currentHeldDirection();
         }
         function updateMobileControlModeUI() {
-            const mode = MOBILE_CONTROL_MODES.includes(mobileControlMode) ? mobileControlMode : 'joystick';
+            const mode = MOBILE_CONTROL_MODES.includes(mobileControlMode) ? mobileControlMode : 'swipe';
             mobileControlMode = mode;
-            elements.mobileJoystick.hidden = mode !== 'joystick';
+            elements.mobileJoystick.hidden = mode !== 'joystick' && mode !== 'box';
             elements.mobileDpad.hidden = mode !== 'dpad';
-            elements.mobileSplitPad.hidden = mode !== 'split';
             elements.mobileGesturePad.hidden = mode !== 'swipe';
             elements.mobileControlModeToggle.value = mode;
             elements.mobileControlHelp.dataset.key = `control_help_${mode}`;
             elements.mobileControlHelp.textContent = translations[currentLang][`control_help_${mode}`];
             const copy = translations[currentLang];
             const mobile = mobileLayoutMedia.matches;
+            const phone = usesPhoneControls();
+            elements.sneakBtn.hidden = phone;
+            elements.runBtn.hidden = !phone || mode === 'box';
+            elements.runBtn.querySelector('.mobile-action-label').textContent = copy.run;
+            elements.runBtn.title = copy.hold_run;
+            elements.runBtn.setAttribute('aria-label', copy.hold_run);
+            const introTip = document.querySelector('#mobileIntro small');
+            introTip.textContent = phone ? copy['control_help_' + mode] : copy.touch_tip;
             elements.mobileExtrasPanel.setAttribute('role', mobile ? 'dialog' : 'group');
             elements.mobileExtrasPanel.setAttribute('aria-label', copy.settings);
             if (mobile) elements.mobileExtrasPanel.setAttribute('aria-modal', 'true');
@@ -2947,9 +2996,8 @@
             document.querySelectorAll('#mobileActionStack .lang').forEach((label, i) => {
                 label.textContent = mobile ? copy.skills[i] : copy[label.dataset.key];
             });
-            elements.mobileJoystick.setAttribute('aria-label', translations[currentLang].control_joystick);
+            elements.mobileJoystick.setAttribute('aria-label', mode === 'box' ? copy.control_mode_box : copy.control_joystick);
             elements.mobileDpad.setAttribute('aria-label', translations[currentLang].control_dpad);
-            elements.mobileSplitPad.setAttribute('aria-label', translations[currentLang].control_mode_split);
             elements.mobileGesturePad.setAttribute('aria-label', translations[currentLang].control_mode_swipe);
         }
         function setMobileControlMode(mode) {
@@ -2958,12 +3006,17 @@
             mobileControlMode = mode;
             document.body.dataset.mobileControlMode = mode;
             updateMobileControlModeUI();
+            updateSneakState();
             try { localStorage.setItem('mobileControlMode', mode); } catch (error) { /* Preference is optional. */ }
         }
         try {
             const savedControlMode = localStorage.getItem('mobileControlMode');
             if (MOBILE_CONTROL_MODES.includes(savedControlMode)) mobileControlMode = savedControlMode;
-        } catch (error) { /* Use the joystick default when storage is unavailable. */ }
+            else if (savedControlMode === 'split') {
+                mobileControlMode = 'swipe';
+                localStorage.setItem('mobileControlMode', 'swipe');
+            }
+        } catch (error) { /* Use the initial control mode when storage is unavailable. */ }
         document.body.dataset.mobileControlMode = mobileControlMode;
         updateMobileControlModeUI();
         function requestMove(dir) {
@@ -3132,7 +3185,7 @@
             else if (event.type !== 'pointerup' || startedStep) moveQueue = [];
         }
         function beginMobileDirectionPointer(event, button, direction) {
-            if (!['dpad', 'split'].includes(mobileControlMode) || !mobileLayoutMedia.matches || gameState !== 'RUNNING' || hasActiveModal() ||
+            if (mobileControlMode !== 'dpad' || !mobileLayoutMedia.matches || gameState !== 'RUNNING' || hasActiveModal() ||
                 mobilePointerDirections.has(event.pointerId) || (event.pointerType === 'mouse' && event.button !== 0)) return;
             event.preventDefault();
             mobilePointerDirections.set(event.pointerId, direction);
@@ -3146,7 +3199,7 @@
             dpadSuppressClickUntil = Infinity;
             try { button.setPointerCapture(event.pointerId); } catch (error) { /* Window listeners provide fallback. */ }
         }
-        [...elements.mobileDpad.querySelectorAll('button'), ...elements.mobileSplitPad.querySelectorAll('button')].forEach(button => {
+        elements.mobileDpadButtons.forEach(button => {
             const direction = button.dataset.mobileDirection;
             button.setAttribute('aria-pressed', 'false');
             button.addEventListener('pointerdown', event => beginMobileDirectionPointer(event, button, direction));
@@ -3155,7 +3208,7 @@
                 const touchClick = event.pointerType === 'touch' || event.pointerType === 'pen' || event.sourceCapabilities?.firesTouchEvents;
                 const legacyPointerClick = event.detail > 0;
                 if ((touchClick || legacyPointerClick) && performance.now() < dpadSuppressClickUntil) { event.preventDefault(); return; }
-                if (['dpad', 'split'].includes(mobileControlMode) && gameState === 'RUNNING' && !hasActiveModal() && direction) {
+                if (mobileControlMode === 'dpad' && gameState === 'RUNNING' && !hasActiveModal() && direction) {
                     mobileDirectionIntent = direction;
                     updateDirectionInput(direction);
                     requestMove(direction);
@@ -3166,7 +3219,15 @@
         window.addEventListener('pointercancel', releaseMobileDirectionPointer);
         window.addEventListener('pointerup', () => { dpadSuppressClickUntil = performance.now() + 1000; });
 
+        function setBoxPower(power) {
+            if (joystickInput.power === power) return;
+            const wasQuiet = joystickInput.power < 0.5;
+            joystickInput.power = power;
+            elements.mobileJoystick.style.setProperty('--box-power', Math.round(power * 100) + '%');
+            if (wasQuiet !== (power < 0.5)) updateSneakState();
+        }
         function resetMobileJoystick() {
+            setBoxPower(0);
             const pointerId = joystickInput.pointerId;
             joystickInput.pointerId = null;
             joystickInput.geometry = null;
@@ -3181,6 +3242,7 @@
             } catch (error) { /* The browser may already have released this pointer. */ }
         }
         function clearDirectionInputs() {
+            releaseRunPointer();
             resetMobileJoystick();
             const gesturePointerId = gestureInput.pointerId;
             gestureInput.pointerId = null;
@@ -3207,6 +3269,7 @@
             keysPressed = {};
             Object.keys(keyboardDirections).forEach(dir => { delete keyboardDirections[dir]; });
             moveQueue = [];
+            if (usesPhoneControls()) updateSneakState();
         }
         function updateMobileJoystick(event) {
             if (event.pointerId !== joystickInput.pointerId || !joystickInput.geometry) return;
@@ -3223,7 +3286,12 @@
             elements.mobileJoystickKnob.style.transform = `translate3d(${dx * scale}px,${dy * scale}px,0)`;
 
             let dir = null;
-            if (distance > 8) {
+            const analog = mobileControlMode === 'box';
+            const travel = Math.min(1, distance / radius);
+            // Leave room for a steady walk and a full run at either end of the stick.
+            // Sample distance even when the four-way direction hasn't changed.
+            if (analog) setBoxPower(Math.max(0, Math.min(1, (travel - 0.34) / 0.58)));
+            if (analog ? travel > 0.18 : distance > 8) {
                 const absX = Math.abs(dx), absY = Math.abs(dy);
                 const previousDirection = joystickInput.direction;
                 // Keep the current axis through a small band around the diagonals.
@@ -3238,7 +3306,7 @@
             if (event.pointerId === joystickInput.pointerId) resetMobileJoystick();
         }
         elements.mobileJoystick.addEventListener('pointerdown', event => {
-            if (joystickInput.pointerId !== null || gameState !== 'RUNNING' || hasActiveModal() || !mobileLayoutMedia.matches ||
+            if (elements.mobileJoystick.hidden || joystickInput.pointerId !== null || gameState !== 'RUNNING' || hasActiveModal() || !mobileLayoutMedia.matches ||
                 (event.pointerType === 'mouse' && event.button !== 0)) return;
             const ring = elements.mobileJoystickRing.getBoundingClientRect();
             const knobRadius = Math.min(elements.mobileJoystickKnob.offsetWidth, elements.mobileJoystickKnob.offsetHeight) / 2;
@@ -3697,7 +3765,10 @@
                         player.targetX = newX;
                         player.targetY = newY;
                         currentMoveStartTime = now;
-                        player.currentMoveDuration = PLAYER_MOVE_ANIM_DURATION * (player.isSneaking ? 2 : 1) * (windSprintIsActive() ? WIND_SPRINT_MULTIPLIER : 1);
+                        const stepDuration = usesPhoneControls() && !pilot.active && mobileControlMode === 'box'
+                            ? PLAYER_MOVE_ANIM_DURATION / (STEALTH_SPEED_MULTIPLIER + joystickInput.power * (1 - STEALTH_SPEED_MULTIPLIER))
+                            : PLAYER_MOVE_ANIM_DURATION * (player.isSneaking ? 2 : 1);
+                        player.currentMoveDuration = stepDuration * (windSprintIsActive() ? WIND_SPRINT_MULTIPLIER : 1);
                         player.moveProgress = 0;
                         playFootstep(); // cadence + volume depend on sneaking
                     } else {
@@ -3742,10 +3813,14 @@
             }
         }
 
-                // The button toggles sneak; Shift remains a temporary hold modifier.
+        // Phone walking retains stealth footsteps and hearing. Autoplay uses its own normal-speed timing.
         function updateSneakState() {
             if (!player) return;
-            player.isSneaking = !!sneakToggleEnabled || !!sneakShiftHeld;
+            if (usesPhoneControls() && !pilot.active) {
+                player.isSneaking = mobileControlMode === 'box' ? joystickInput.power < 0.5 : runPointerId === null;
+            } else {
+                player.isSneaking = !!sneakToggleEnabled || !!sneakShiftHeld;
+            }
             updateSneakIndicator();
         }
         function updateSneakIndicator() {
@@ -3753,6 +3828,8 @@
             elements.sneakIndicator.classList.toggle('opacity-40', !player.isSneaking);
             elements.sneakBtn?.classList.toggle('active', !!player.isSneaking);
             elements.sneakBtn?.setAttribute('aria-pressed', String(!!player.isSneaking));
+            elements.runBtn.classList.toggle('active', runPointerId !== null);
+            elements.runBtn.setAttribute('aria-pressed', String(runPointerId !== null));
         }
         const stopSneaking = () => {
             sneakToggleEnabled = false;
@@ -6254,11 +6331,14 @@
             clearDirectionInputs();
             syncMobileLayout();
             updateMobileControlModeUI();
+            updateSneakState();
             updateEchoPulseButton();
             updateShieldStatus();
         };
         if (mobileLayoutMedia.addEventListener) mobileLayoutMedia.addEventListener('change', handleMobileLayoutChange);
         else mobileLayoutMedia.addListener(handleMobileLayoutChange);
+        if (touchPointerMedia.addEventListener) touchPointerMedia.addEventListener('change', handleMobileLayoutChange);
+        else touchPointerMedia.addListener(handleMobileLayoutChange);
         let resizeFrame = 0;
         function syncVisibleHeight() {
             const visible = window.visualViewport;
